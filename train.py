@@ -37,11 +37,20 @@ TIMESTEP_QUANTILES_FOR_EVAL = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--config', help='Path to TOML configuration file.')
-parser.add_argument('--local_rank', type=int, default=-1,
-                    help='local rank passed from distributed launcher')
-parser.add_argument('--resume_from_checkpoint', nargs='?', const=True, default=None,
-                    help='resume training from checkpoint. If no value is provided, resume from the most recent checkpoint. If a folder name is provided, resume from that specific folder.')
-parser.add_argument('--regenerate_cache', action='store_true', default=None, help='Force regenerate cache. Useful if none of the files have changed but their contents have, e.g. modified captions.')
+parser.add_argument('--local_rank', type=int, default=-1, help='local rank passed from distributed launcher')
+parser.add_argument(
+    '--resume_from_checkpoint',
+    nargs='?',
+    const=True,
+    default=None,
+    help='resume training from checkpoint. If no value is provided, resume from the most recent checkpoint. If a folder name is provided, resume from that specific folder.',
+)
+parser.add_argument(
+    '--regenerate_cache',
+    action='store_true',
+    default=None,
+    help='Force regenerate cache. Useful if none of the files have changed but their contents have, e.g. modified captions.',
+)
 parser.add_argument('--cache_only', action='store_true', default=None, help='Cache model inputs then exit.')
 parser.add_argument('--i_know_what_i_am_doing', action='store_true', default=None, help="Skip certain checks and overrides. You may end up using settings that won't work.")
 parser.add_argument('--master_port', type=int, default=29500, help='Master port for distributed training')
@@ -79,6 +88,8 @@ def _count_all_layer_params(self):
         elif isinstance(layer, nn.Module):
             param_counts[idx] = sum(p.numel() for p in layer.parameters())
     return param_counts
+
+
 ds_pipe_module.PipelineModule._count_layer_params = _count_all_layer_params
 
 
@@ -88,7 +99,7 @@ def set_config_defaults(config):
 
     config.setdefault('pipeline_stages', 1)
     config.setdefault('activation_checkpointing', False)
-    config['reentrant_activation_checkpointing'] = (config['activation_checkpointing'] == 'unsloth')
+    config['reentrant_activation_checkpointing'] = config['activation_checkpointing'] == 'unsloth'
     config.setdefault('warmup_steps', 0)
     if 'save_dtype' in config:
         config['save_dtype'] = DTYPE_MAP[config['save_dtype']]
@@ -275,49 +286,54 @@ if __name__ == '__main__':
     # needed for broadcasting Queue in dataset.py
     torch.cuda.set_device(dist.get_rank())
 
-    resume_from_checkpoint = (
-        args.resume_from_checkpoint if args.resume_from_checkpoint is not None
-        else config.get('resume_from_checkpoint', False)
-    )
-    regenerate_cache = (
-        args.regenerate_cache if args.regenerate_cache is not None
-        else config.get('regenerate_cache', False)
-    )
+    resume_from_checkpoint = args.resume_from_checkpoint if args.resume_from_checkpoint is not None else config.get('resume_from_checkpoint', False)
+    regenerate_cache = args.regenerate_cache if args.regenerate_cache is not None else config.get('regenerate_cache', False)
 
     model_type = config['model']['type']
 
     if model_type == 'flux':
         from models import flux
+
         model = flux.FluxPipeline(config)
     elif model_type == 'ltx-video':
         from models import ltx_video
+
         model = ltx_video.LTXVideoPipeline(config)
     elif model_type == 'hunyuan-video':
         from models import hunyuan_video
+
         model = hunyuan_video.HunyuanVideoPipeline(config)
     elif model_type == 'sdxl':
         from models import sdxl
+
         model = sdxl.SDXLPipeline(config)
     elif model_type == 'cosmos':
         from models import cosmos
+
         model = cosmos.CosmosPipeline(config)
     elif model_type == 'lumina_2':
         from models import lumina_2
+
         model = lumina_2.Lumina2Pipeline(config)
     elif model_type == 'wan':
         from models import wan
+
         model = wan.WanPipeline(config)
     elif model_type == 'chroma':
         from models import chroma
+
         model = chroma.ChromaPipeline(config)
     elif model_type == 'hidream':
         from models import hidream
+
         model = hidream.HiDreamPipeline(config)
     elif model_type == 'sd3':
         from models import sd3
+
         model = sd3.SD3Pipeline(config)
     elif model_type == 'cosmos_predict2':
         from models import cosmos_predict2
+
         model = cosmos_predict2.CosmosPredict2Pipeline(config)
     else:
         raise NotImplementedError(f'Model type {model_type} is not implemented')
@@ -338,7 +354,7 @@ if __name__ == '__main__':
         'train_micro_batch_size_per_gpu': config.get('micro_batch_size_per_gpu', 1),
         'gradient_accumulation_steps': config.get('gradient_accumulation_steps', 1),
         # Can't do gradient clipping with gradient release, since there are no grads at the end of the step anymore.
-        'gradient_clipping': 0. if gradient_release else config.get('gradient_clipping', 1.0),
+        'gradient_clipping': 0.0 if gradient_release else config.get('gradient_clipping', 1.0),
         'steps_per_print': config.get('steps_per_print', 1),
     }
     caching_batch_size = config.get('caching_batch_size', 1)
@@ -400,6 +416,7 @@ if __name__ == '__main__':
     if args.dump_dataset:
         # only works for flux
         import torchvision
+
         dataset_manager.cache(unload_models=False)
         if is_main_process():
             with torch.no_grad():
@@ -463,25 +480,22 @@ if __name__ == '__main__':
     # WandB logging
     wandb_enable = config.get('monitoring', {}).get('enable_wandb', False)
     if wandb_enable:
-        wandb_api_key     = config['monitoring']['wandb_api_key']
-        wandb_tracker     = config['monitoring']['wandb_tracker_name']
-        wandb_run_name    = config['monitoring']['wandb_run_name']
-        logging_dir       = run_dir
+        wandb_api_key = config['monitoring']['wandb_api_key']
+        wandb_tracker = config['monitoring']['wandb_tracker_name']
+        wandb_run_name = config['monitoring']['wandb_run_name']
+        logging_dir = run_dir
         wandb.login(key=wandb_api_key)
-        wandb.init(
-            project=wandb_tracker,
-            name=wandb_run_name,
-            config=config,
-            dir=logging_dir
-        )
+        wandb.init(project=wandb_tracker, name=wandb_run_name, config=config, dir=logging_dir)
 
     # Block swapping
     if blocks_to_swap := config.get('blocks_to_swap', 0):
         assert config['pipeline_stages'] == 1, 'Block swapping only works with pipeline_stages=1'
         assert 'adapter' in config, 'Block swapping only works when training LoRA'
+
         # Don't automatically move to GPU, we'll do that ourselves.
         def to(self, *args, **kwargs):
             pass
+
         deepspeed.pipe.PipelineModule.to = to
         model.enable_block_swap(blocks_to_swap)
 
@@ -492,29 +506,32 @@ if __name__ == '__main__':
         if activation_checkpointing == True:
             # TODO: block swapping doesn't work with Deepspeed non-reentrant checkpoint, but PyTorch native one is fine. Some
             # weights end up on CPU where they shouldn't. Why? Are we giving anything up by not using the Deepspeed implementation?
-            #checkpoint_func = deepspeed.checkpointing.non_reentrant_checkpoint
+            # checkpoint_func = deepspeed.checkpointing.non_reentrant_checkpoint
             from functools import partial
+
             checkpoint_func = partial(torch.utils.checkpoint.checkpoint, use_reentrant=False)
         elif activation_checkpointing == 'unsloth':
             checkpoint_func = unsloth_checkpoint
         else:
             raise NotImplementedError(f'activation_checkpointing={activation_checkpointing} is not implemented')
-        additional_pipeline_module_kwargs.update({
-            'activation_checkpoint_interval': 1,
-            'checkpointable_layers': model.checkpointable_layers,
-            'activation_checkpoint_func': checkpoint_func,
-        })
+        additional_pipeline_module_kwargs.update(
+            {
+                'activation_checkpoint_interval': 1,
+                'checkpointable_layers': model.checkpointable_layers,
+                'activation_checkpoint_func': checkpoint_func,
+            }
+        )
 
     num_stages = config.get('pipeline_stages', 1)
-    partition_method=config.get('partition_method', 'parameters')
-    partition_split = config.get('partition_split',[len(layers) / num_stages])
+    partition_method = config.get('partition_method', 'parameters')
+    partition_split = config.get('partition_split', [len(layers) / num_stages])
     pipeline_model = ManualPipelineModule(
         layers=layers,
         num_stages=num_stages,
         partition_method=partition_method,
         manual_partition_split=partition_split,
         loss_fn=model.get_loss_fn(),
-        **additional_pipeline_module_kwargs
+        **additional_pipeline_module_kwargs,
     )
     parameters_to_train = [p for p in pipeline_model.parameters() if p.requires_grad]
 
@@ -536,28 +553,35 @@ if __name__ == '__main__':
             klass = torch.optim.AdamW
         elif optim_type_lower == 'adamw8bit':
             import bitsandbytes
+
             klass = bitsandbytes.optim.AdamW8bit
         elif optim_type_lower == 'adamw_optimi':
             import optimi
+
             klass = optimi.AdamW
         elif optim_type_lower == 'stableadamw':
             import optimi
+
             klass = optimi.StableAdamW
         elif optim_type_lower == 'sgd':
             klass = torch.optim.SGD
         elif optim_type_lower == 'adamw8bitkahan':
             from optimizers import adamw_8bit
+
             klass = adamw_8bit.AdamW8bitKahan
         elif optim_type_lower == 'offload':
             from torchao.prototype.low_bit_optim import CPUOffloadOptimizer
+
             klass = CPUOffloadOptimizer
             args.append(torch.optim.AdamW)
             kwargs['fused'] = True
         elif optim_type_lower == 'automagic':
             from optimizers import automagic
+
             klass = automagic.Automagic
         else:
             import pytorch_optimizer
+
             klass = getattr(pytorch_optimizer, optim_type)
 
         if optim_config.get('gradient_release', False):
@@ -566,6 +590,7 @@ if __name__ == '__main__':
                 lr = self.get_lr()
                 mom = self.get_mom()
                 deepspeed.utils.logging.log_dist(f"step={step}, skipped={self.skipped_steps}, lr={lr[0]}, mom={mom[0]}", ranks=[0])
+
             deepspeed.runtime.engine.DeepSpeedEngine._report_progress = _report_progress
 
             # Deepspeed executes all the code to reduce grads across data parallel ranks even if the DP world size is 1.
@@ -574,6 +599,7 @@ if __name__ == '__main__':
             def _exec_reduce_grads(self):
                 assert self.mpu.get_data_parallel_world_size() == 1, 'When using gradient release, data parallel world size must be 1. Make sure pipeline_stages = num_gpus.'
                 return
+
             deepspeed.runtime.pipe.engine.PipelineEngine._INSTRUCTION_MAP[deepspeed.runtime.pipe.schedule.ReduceGrads] = _exec_reduce_grads
 
             # When pipelining multiple forward and backward passes, normally updating the parameter in-place causes an error when calling
@@ -581,6 +607,7 @@ if __name__ == '__main__':
             # TODO: this is unbelievably hacky and not mathematically sound, I'm just seeing if it works at all.
             def add_(self, *args, **kwargs):
                 self.data.add_(*args, **kwargs)
+
             for p in model_parameters:
                 p.add_ = add_.__get__(p)
 
@@ -593,9 +620,9 @@ if __name__ == '__main__':
             gas = ds_config['gradient_accumulation_steps']
             if 'betas' in kwargs:
                 for i in range(len(kwargs['betas'])):
-                    kwargs['betas'][i] = kwargs['betas'][i] ** (1/gas)
+                    kwargs['betas'][i] = kwargs['betas'][i] ** (1 / gas)
             if 'momentum' in kwargs:
-                kwargs['momentum'] = kwargs['momentum'] ** (1/gas)
+                kwargs['momentum'] = kwargs['momentum'] ** (1 / gas)
 
             optimizer_dict = {}
             for pg in model.get_param_groups(model_parameters):
@@ -617,6 +644,7 @@ if __name__ == '__main__':
                 p.register_post_accumulate_grad_hook(optimizer_hook)
 
             from optimizers import gradient_release
+
             return gradient_release.GradientReleaseOptimizerWrapper(list(optimizer_dict.values()))
         else:
             model_parameters = model.get_param_groups(model_parameters)
@@ -631,13 +659,13 @@ if __name__ == '__main__':
     )
     model.model_engine = model_engine
     if model_engine.is_pipe_parallel:
-         grid = model_engine.grid
-         model_engine.first_last_stage_group = dist.new_group(ranks=[grid.pp_group[0], grid.pp_group[-1]])
+        grid = model_engine.grid
+        model_engine.first_last_stage_group = dist.new_group(ranks=[grid.pp_group[0], grid.pp_group[-1]])
 
     lr_scheduler = torch.optim.lr_scheduler.ConstantLR(optimizer, factor=1.0)
     if config['warmup_steps'] > 0:
         warmup_steps = config['warmup_steps']
-        warmup_scheduler = torch.optim.lr_scheduler.LinearLR(optimizer, start_factor=1/warmup_steps, total_iters=warmup_steps)
+        warmup_scheduler = torch.optim.lr_scheduler.LinearLR(optimizer, start_factor=1 / warmup_steps, total_iters=warmup_steps)
         lr_scheduler = torch.optim.lr_scheduler.SequentialLR(optimizer, schedulers=[warmup_scheduler, lr_scheduler], milestones=[warmup_steps])
     model_engine.lr_scheduler = lr_scheduler
 
@@ -708,7 +736,7 @@ if __name__ == '__main__':
     epoch_loss = 0
     num_steps = 0
     while True:
-        #empty_cuda_cache()
+        # empty_cuda_cache()
         model_engine.reset_activation_shape()
         iterator = get_data_iterator_for_step(train_dataloader, model_engine)
         loss = model_engine.train_batch(iterator).item()
@@ -731,14 +759,16 @@ if __name__ == '__main__':
                 tb_writer.add_histogram(f'train/automagic_lrs', lrs, step)
                 tb_writer.add_scalar(f'train/automagic_avg_lr', avg_lr, step)
 
-        if (config['eval_every_n_steps'] and step % config['eval_every_n_steps'] == 0) or (finished_epoch and config['eval_every_n_epochs'] and epoch % config['eval_every_n_epochs'] == 0):
+        if (config['eval_every_n_steps'] and step % config['eval_every_n_steps'] == 0) or (
+            finished_epoch and config['eval_every_n_epochs'] and epoch % config['eval_every_n_epochs'] == 0
+        ):
             evaluate(model, model_engine, eval_dataloaders, tb_writer, step, config['eval_gradient_accumulation_steps'], disable_block_swap_for_eval)
 
         if finished_epoch:
             if is_main_process():
-                tb_writer.add_scalar(f'train/epoch_loss', epoch_loss/num_steps, epoch)
+                tb_writer.add_scalar(f'train/epoch_loss', epoch_loss / num_steps, epoch)
                 if wandb_enable:
-                    wandb.log({'train/epoch_loss': epoch_loss/num_steps, 'epoch': epoch})
+                    wandb.log({'train/epoch_loss': epoch_loss / num_steps, 'epoch': epoch})
             epoch_loss = 0
             num_steps = 0
             epoch = new_epoch
