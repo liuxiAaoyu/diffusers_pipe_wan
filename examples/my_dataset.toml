@@ -19,13 +19,14 @@ enable_ar_bucket = true
 # Directory-level settings will override top-level settings.
 
 # Min and max aspect ratios, given as width/height ratio.
-min_ar = 0.5
-max_ar = 2.0
+# min_ar = 0.5
+# max_ar = 2.0
 # Total number of aspect ratio buckets, evenly spaced (in log space) between min_ar and max_ar.
 num_ar_buckets = 7
 
 # Can manually specify ar_buckets instead of using the range-style config above.
 # Each entry can be width/height ratio, or (width, height) pair. But you can't mix them, because of TOML.
+ar_buckets = [[832, 480]]
 # ar_buckets = [[512, 512], [448, 576]]
 # ar_buckets = [1.0, 1.5]
 

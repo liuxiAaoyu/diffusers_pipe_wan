@@ -1,3 +1,10 @@
+import debugpy
+
+debugpy.listen(("0.0.0.0", 5678))
+print("Debugger attached, running…")
+debugpy.wait_for_client()  # 连接前阻塞，可选
+
+
 import argparse
 import os
 import wandb
