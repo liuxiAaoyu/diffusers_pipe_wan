@@ -723,6 +723,12 @@ if __name__ == '__main__':
 
     steps_per_epoch = len(train_dataloader) // model_engine.gradient_accumulation_steps()
     model_engine.total_steps = steps_per_epoch * config['epochs']
+    
+    if is_main_process():
+        print("The total batch size is", model_engine.train_micro_batch_size_per_gpu() * model_engine.gradient_accumulation_steps() * dist.get_world_size())
+        print("The total steps are", model_engine.total_steps)
+        print("The total epochs are", config['epochs'])
+        print("Steps per epoch:", steps_per_epoch)
 
     eval_dataloaders = {
         # Set num_dataloader_workers=0 so dataset iteration is completely deterministic.
