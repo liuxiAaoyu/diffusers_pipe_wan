@@ -1,4 +1,47 @@
-# This configuration should allow you to train Wan 14b t2v on 512x512x81 sized videos (or varying aspect ratios of the same size), with 24GB VRAM.
+# This configuration should allow you to train Magref-Wan 14b i2v on 512x512x81 sized videos (or varying aspect ratios of the same size), with 24GB VRAM.
+
+# model defination
+# t5
+t5_model = 'umt5_xxl'
+t5_dtype = torch.bfloat16
+text_len = 512
+
+# transformer
+param_dtype = torch.bfloat16
+
+# inference
+num_train_timesteps = 1000
+sample_fps = 15
+sample_neg_prompt = '镜头晃动，色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走'
+
+t5_checkpoint = 'models_t5_umt5-xxl-enc-bf16.pth'
+t5_tokenizer = 'google/umt5-xxl'
+
+# clip
+clip_model = 'clip_xlm_roberta_vit_h_14'
+clip_dtype = torch.float16
+clip_checkpoint = 'models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth'
+clip_tokenizer = 'xlm-roberta-large'
+
+# vae
+vae_checkpoint = 'Wan2.1_VAE.pth'
+vae_stride = (4, 8, 8)
+
+# transformer
+patch_size = (1, 2, 2)
+dim = 5120
+ffn_dim = 13824
+freq_dim = 256
+num_heads = 40
+num_layers = 40
+window_size = (-1, -1)
+qk_norm = True
+cross_attn_norm = True
+eps = 1e-6
+
+# other config
+
+
 
 # change this
 output_dir = '/GPFS/taoyunkang/diffusion-pipe/outputs_magref'
@@ -31,8 +74,8 @@ video_clip_mode = 'single_beginning'
 blocks_to_swap = 32
 
 [model]
-type = 'wan'
-ckpt_path = '/GPFS/huggingface/hub/models--Wan-AI--Wan2.1-I2V-14B-480P/snapshots/6b73f84e66371cdfe870c72acd6826e1d61cf279'
+type = 'magref'
+ckpt_path = '/GPFS/huggingface/hub/models--MAGREF-Video--MAGREF/snapshots/5e519b1b43def948c14d329d39f6a8359c8063c6'
 dtype = 'bfloat16'
 transformer_dtype = 'float8'
 timestep_sample_method = 'logit_normal'
