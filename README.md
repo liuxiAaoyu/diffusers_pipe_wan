@@ -1,4 +1,5 @@
 # diffusion-pipe
+Original Repo: [tdrussell/diffusion-pipe](https://github.com/tdrussell/diffusion-pipe)
 A pipeline parallel training script for diffusion models.
 
 Currently supports SDXL, Flux, LTX-Video, HunyuanVideo (t2v), Cosmos, Lumina Image 2.0, Wan2.1 (t2v and i2v), Chroma, HiDream, Stable Diffusion 3, Cosmos-Predict2, OmniGen2.
