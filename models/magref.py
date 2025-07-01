@@ -1,83 +1,385 @@
-import gc
-import json
-import logging
-import math
-import os
-from pathlib import Path
-import random
 import sys
-sys.path.insert(0, os.path.join(os.path.abspath(os.path.dirname(__file__)), '../submodules/MAGREF'))
+import json
+import math
+import re
+import os.path
+from pathlib import Path
+sys.path.insert(0, os.path.join(os.path.abspath(os.path.dirname(__file__)), '../submodules/Wan2_1'))
 
-import types
-from contextlib import contextmanager
-from functools import partial
-
-from PIL import Image, ImageOps
-
-import numpy as np
 import torch
-import torch.cuda.amp as amp
-import torch.distributed as dist
-import torchvision.transforms.functional as TF
-from tqdm import tqdm
+from torch import nn
+import torch.nn.functional as F
+import safetensors
+from accelerate import init_empty_weights
+from accelerate.utils import set_module_tensor_to_device
+import torchvision.transforms as T
+from PIL import Image
+import imageio
 
-import magref
-from magref.distributed.fsdp import shard_model
-from magref.modules.clip import CLIPModel
-from magref.modules.model import WanModel
-from magref.modules.t5 import T5EncoderModel
-from magref.modules.vae import WanVAE
-from magref.utils.fm_solvers import (
-    FlowDPMSolverMultistepScheduler,
-    get_sampling_sigmas,
-    retrieve_timesteps,
-)
-from magref.utils.fm_solvers_unipc import FlowUniPCMultistepScheduler
+from models.base import BasePipeline, PreprocessMediaFile, make_contiguous
+from utils.common import AUTOCAST_DTYPE, VIDEO_EXTENSIONS, logger
 from utils.offloading import ModelOffloader
+import wan
+from wan.modules.t5 import T5Encoder, T5Decoder, T5Model
+from wan.modules.tokenizers import HuggingfaceTokenizer
+from wan.modules.vae import WanVAE
+from wan.modules.model import (
+    WanModel, sinusoidal_embedding_1d, WanLayerNorm, WanSelfAttention, WAN_CROSSATTENTION_CLASSES
+)
+from wan.modules.clip import CLIPModel
+from wan import configs as wan_configs
+from safetensors.torch import load_file
+
+KEEP_IN_HIGH_PRECISION = ['norm', 'bias', 'patch_embedding', 'text_embedding', 'time_embedding', 'time_projection', 'head', 'modulation']
 
 
-class MagRefModel:
+class WanModelFromSafetensors(WanModel):
+    @classmethod
+    def from_pretrained(
+        cls,
+        weights_file,
+        config_file,
+        torch_dtype=torch.bfloat16,
+        transformer_dtype=torch.bfloat16,
+    ):
+        with open(config_file, "r", encoding="utf-8") as f:
+            config = json.load(f)
+
+        config.pop("_class_name", None)
+        config.pop("_diffusers_version", None)
+
+        with init_empty_weights():
+            model = cls(**config)
+
+        state_dict = load_file(weights_file, device='cpu')
+        state_dict = {
+            re.sub(r'^model\.diffusion_model\.', '', k): v for k, v in state_dict.items()
+        }
+
+        for name, param in model.named_parameters():
+            dtype_to_use = torch_dtype if any(keyword in name for keyword in KEEP_IN_HIGH_PRECISION) else transformer_dtype
+            set_module_tensor_to_device(model, name, device='cpu', dtype=dtype_to_use, value=state_dict[name])
+
+        return model
+
+def vae_encode(tensor, vae):
+    return vae.model.encode(tensor, vae.scale)
+
+def umt5_keys_mapping_comfy(state_dict):
+    import re
+    # define key mappings rule
+    def execute_mapping(original_key):
+        # Token embedding mapping
+        if original_key == "shared.weight":
+            return "token_embedding.weight"
+
+        # Final layer norm mapping
+        if original_key == "encoder.final_layer_norm.weight":
+            return "norm.weight"
+
+        # Block layer mappings
+        block_match = re.match(r"encoder\.block\.(\d+)\.layer\.(\d+)\.(.+)", original_key)
+        if block_match:
+            block_num = block_match.group(1)
+            layer_type = int(block_match.group(2))
+            rest = block_match.group(3)
+
+            # self-attn layer（layer.0）
+            if layer_type == 0:
+                if "SelfAttention" in rest:
+                    attn_part = rest.split(".")[1]
+                    if attn_part in ["q", "k", "v", "o"]:
+                        return f"blocks.{block_num}.attn.{attn_part}.weight"
+                    elif attn_part == "relative_attention_bias":
+                        return f"blocks.{block_num}.pos_embedding.embedding.weight"
+                elif rest == "layer_norm.weight":
+                    return f"blocks.{block_num}.norm1.weight"
+
+            # FFN Layer（layer.1）
+            elif layer_type == 1:
+                if "DenseReluDense" in rest:
+                    parts = rest.split(".")
+                    if parts[1] == "wi_0":
+                        return f"blocks.{block_num}.ffn.gate.0.weight"
+                    elif parts[1] == "wi_1":
+                        return f"blocks.{block_num}.ffn.fc1.weight"
+                    elif parts[1] == "wo":
+                        return f"blocks.{block_num}.ffn.fc2.weight"
+                elif rest == "layer_norm.weight":
+                    return f"blocks.{block_num}.norm2.weight"
+
+        return None
+
+    new_state_dict = {}
+    unmapped_keys = []
+
+    for key, value in state_dict.items():
+        new_key = execute_mapping(key)
+        if new_key:
+            new_state_dict[new_key] = value
+        else:
+            unmapped_keys.append(key)
+
+    print(f"Unmapped keys (usually safe to ignore): {unmapped_keys}")
+    del state_dict
+    return new_state_dict
+
+def umt5_keys_mapping_kijai(state_dict):
+    new_state_dict = {}
+    for key, value in state_dict.items():
+        new_key = key.replace("attention.", "attn.")
+        new_key = new_key.replace("final_norm.weight", "norm.weight")
+        new_state_dict[new_key] = value
+    del state_dict
+    return new_state_dict
+
+def umt5_keys_mapping(state_dict):
+    if 'blocks.0.attn.k.weight' in state_dict:
+        print("loading kijai warpper umt5 safetensors model...")
+        return umt5_keys_mapping_kijai(state_dict)
+    else:
+        print("loading comfyui repacked umt5 safetensors model...")
+        return umt5_keys_mapping_comfy(state_dict)
+
+# We can load T5 a lot faster by copying some code so we can construct the model
+# inside an init_empty_weights() context.
+
+def _t5(name,
+        encoder_only=False,
+        decoder_only=False,
+        return_tokenizer=False,
+        tokenizer_kwargs={},
+        dtype=torch.float32,
+        device='cpu',
+        **kwargs):
+    # sanity check
+    assert not (encoder_only and decoder_only)
+
+    # params
+    if encoder_only:
+        model_cls = T5Encoder
+        kwargs['vocab'] = kwargs.pop('vocab_size')
+        kwargs['num_layers'] = kwargs.pop('encoder_layers')
+        _ = kwargs.pop('decoder_layers')
+    elif decoder_only:
+        model_cls = T5Decoder
+        kwargs['vocab'] = kwargs.pop('vocab_size')
+        kwargs['num_layers'] = kwargs.pop('decoder_layers')
+        _ = kwargs.pop('encoder_layers')
+    else:
+        model_cls = T5Model
+
+    # init model
+    with torch.device(device):
+        model = model_cls(**kwargs)
+
+    # init tokenizer
+    if return_tokenizer:
+        tokenizer = HuggingfaceTokenizer(f'google/{name}', **tokenizer_kwargs)
+        return model, tokenizer
+    else:
+        return model
+
+
+def umt5_xxl(**kwargs):
+    cfg = dict(
+        vocab_size=256384,
+        dim=4096,
+        dim_attn=4096,
+        dim_ffn=10240,
+        num_heads=64,
+        encoder_layers=24,
+        decoder_layers=24,
+        num_buckets=32,
+        shared_pos=False,
+        dropout=0.1)
+    cfg.update(**kwargs)
+    return _t5('umt5-xxl', **cfg)
+
+
+class T5EncoderModel:
+
     def __init__(
         self,
-        config,
-        # checkpoint_dir,
-        # device_id=0,
-        # rank=0,
-        # t5_fsdp=False,
-        # dit_fsdp=False,
-        # use_usp=False,
-        # t5_cpu=False,
-        # init_on_cpu=True,
+        text_len,
+        dtype=torch.bfloat16,
+        device=torch.cuda.current_device(),
+        checkpoint_path=None,
+        tokenizer_path=None,
+        shard_fn=None,
+    ):
+        self.text_len = text_len
+        self.dtype = dtype
+        self.device = device
+        self.checkpoint_path = checkpoint_path
+        self.tokenizer_path = tokenizer_path
+
+        # init model
+        with init_empty_weights():
+            model = umt5_xxl(
+                encoder_only=True,
+                return_tokenizer=False,
+                dtype=dtype,
+                device=device).eval().requires_grad_(False)
+
+        if checkpoint_path.endswith('.safetensors'):
+            state_dict = load_file(checkpoint_path, device='cpu')
+            state_dict = umt5_keys_mapping(state_dict)
+        else:
+            state_dict = torch.load(checkpoint_path, map_location='cpu')
+
+        model.load_state_dict(state_dict, assign=True)
+        self.model = model
+        if shard_fn is not None:
+            self.model = shard_fn(self.model, sync_module_states=False)
+        else:
+            self.model.to(self.device)
+        # init tokenizer
+        self.tokenizer = HuggingfaceTokenizer(
+            name=tokenizer_path, seq_len=text_len, clean='whitespace')
+
+    def __call__(self, texts, device):
+        ids, mask = self.tokenizer(
+            texts, return_mask=True, add_special_tokens=True)
+        ids = ids.to(device)
+        mask = mask.to(device)
+        seq_lens = mask.gt(0).sum(dim=1).long()
+        context = self.model(ids, mask)
+        return [u[:v] for u, v in zip(context, seq_lens)]
+
+
+# Wrapper to hold both VAE and CLIP, so we can move both to/from GPU together.
+class VaeAndClip(nn.Module):
+    def __init__(self, vae, clip):
+        super().__init__()
+        self.vae = vae
+        self.clip = clip
+
+
+class WanAttentionBlock(nn.Module):
+
+    def __init__(self,
+                 cross_attn_type,
+                 dim,
+                 ffn_dim,
+                 num_heads,
+                 window_size=(-1, -1),
+                 qk_norm=True,
+                 cross_attn_norm=False,
+                 eps=1e-6):
+        super().__init__()
+        self.dim = dim
+        self.ffn_dim = ffn_dim
+        self.num_heads = num_heads
+        self.window_size = window_size
+        self.qk_norm = qk_norm
+        self.cross_attn_norm = cross_attn_norm
+        self.eps = eps
+
+        # layers
+        self.norm1 = WanLayerNorm(dim, eps)
+        self.self_attn = WanSelfAttention(dim, num_heads, window_size, qk_norm,
+                                          eps)
+        self.norm3 = WanLayerNorm(
+            dim, eps,
+            elementwise_affine=True) if cross_attn_norm else nn.Identity()
+        self.cross_attn = WAN_CROSSATTENTION_CLASSES[cross_attn_type](dim,
+                                                                      num_heads,
+                                                                      (-1, -1),
+                                                                      qk_norm,
+                                                                      eps)
+        self.norm2 = WanLayerNorm(dim, eps)
+        self.ffn = nn.Sequential(
+            nn.Linear(dim, ffn_dim), nn.GELU(approximate='tanh'),
+            nn.Linear(ffn_dim, dim))
+
+        # modulation
+        self.modulation = nn.Parameter(torch.randn(1, 6, dim) / dim**0.5)
+
+    def forward(
+        self,
+        x,
+        e,
+        seq_lens,
+        grid_sizes,
+        freqs,
+        context,
+        context_lens,
     ):
         r"""
-        Initializes the subject-to-video generation model components.
-
         Args:
-            config (EasyDict):
-                Object containing model parameters initialized from config.py
-            checkpoint_dir (`str`):
-                Path to directory containing model checkpoints
-            device_id (`int`,  *optional*, defaults to 0):
-                Id of target GPU device
-            rank (`int`,  *optional*, defaults to 0):
-                Process rank for distributed training
-            t5_fsdp (`bool`, *optional*, defaults to False):
-                Enable FSDP sharding for T5 model
-            dit_fsdp (`bool`, *optional*, defaults to False):
-                Enable FSDP sharding for DiT model
-            use_usp (`bool`, *optional*, defaults to False):
-                Enable distribution strategy of USP.
-            t5_cpu (`bool`, *optional*, defaults to False):
-                Whether to place T5 model on CPU. Only works without t5_fsdp.
-            init_on_cpu (`bool`, *optional*, defaults to True):
-                Enable initializing Transformer Model on CPU. Only works without FSDP or USP.
+            x(Tensor): Shape [B, L, C]
+            e(Tensor): Shape [B, 6, C]
+            seq_lens(Tensor): Shape [B], length of each sequence in batch
+            grid_sizes(Tensor): Shape [B, 3], the second dimension contains (F, H, W)
+            freqs(Tensor): Rope freqs, shape [1024, C / num_heads / 2]
         """
+        e = (self.modulation + e).chunk(6, dim=1)
+
+        # self-attention
+        y = self.self_attn(
+            self.norm1(x) * (1 + e[1]) + e[0], seq_lens, grid_sizes,
+            freqs)
+        x = x + y * e[2]
+
+        # cross-attention & ffn function
+        def cross_attn_ffn(x, context, context_lens, e):
+            x = x + self.cross_attn(self.norm3(x), context, context_lens)
+            y = self.ffn(self.norm2(x) * (1 + e[4]) + e[3])
+            x = x + y * e[5]
+            return x
+
+        x = cross_attn_ffn(x, context, context_lens, e)
+        return x
+
+
+class Head(nn.Module):
+
+    def __init__(self, dim, out_dim, patch_size, eps=1e-6):
+        super().__init__()
+        self.dim = dim
+        self.out_dim = out_dim
+        self.patch_size = patch_size
+        self.eps = eps
+
+        # layers
+        out_dim = math.prod(patch_size) * out_dim
+        self.norm = WanLayerNorm(dim, eps)
+        self.head = nn.Linear(dim, out_dim)
+
+        # modulation
+        self.modulation = nn.Parameter(torch.randn(1, 2, dim) / dim**0.5)
+
+    def forward(self, x, e):
+        r"""
+        Args:
+            x(Tensor): Shape [B, L1, C]
+            e(Tensor): Shape [B, C]
+        """
+        with torch.autocast('cuda', dtype=torch.float32):
+            e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
+            x = (self.head(self.norm(x) * (1 + e[1]) + e[0]))
+        return x
+
+
+# Patch these to remove some forced casting to float32, saving memory.
+wan.modules.model.WanAttentionBlock = WanAttentionBlock
+wan.modules.model.Head = Head
+
+
+class WanPipeline(BasePipeline):
+    name = 'wan'
+    framerate = 16
+    checkpointable_layers = ['TransformerLayer']
+    adapter_target_modules = ['WanAttentionBlock']
+
+    def __init__(self, config):
         self.config = config
         self.model_config = self.config['model']
         self.offloader = ModelOffloader('dummy', [], 0, 0, True, torch.device('cuda'), False, debug=False)
         ckpt_dir = self.model_config['ckpt_path']
         dtype = self.model_config['dtype']
-        
+
         # SkyReels V2 uses 24 FPS. There seems to be no better way to autodetect this.
         if 'skyreels' in Path(ckpt_dir).name.lower():
             skyreels = True
@@ -86,14 +388,12 @@ class MagRefModel:
             self.name = 'skyreels_v2'
         else:
             skyreels = False
-        
+
         self.original_model_config_path = os.path.join(ckpt_dir, 'config.json')
         with open(self.original_model_config_path) as f:
             json_config = json.load(f)
-        
         self.i2v = (json_config['model_type'] == 'i2v')
         self.flf2v = (json_config['model_type'] == 'flf2v')
-        
         if self.i2v:
             if skyreels:
                 self.name = 'skyreels_v2_i2v'
@@ -102,379 +402,383 @@ class MagRefModel:
         if self.flf2v:
             assert not skyreels
             self.name = 'wan_flf2v'
-        
         model_dim = json_config['dim']
-        
-        # self.device = torch.device(f"cuda:{device_id}")
-        
-        self.rank = rank
-        self.use_usp = use_usp
-        self.t5_cpu = t5_cpu
+        if not self.i2v and model_dim == 1536:
+            wan_config = wan_configs.t2v_1_3B
+        elif self.i2v and model_dim == 1536: # There is no official i2v 1.3b model, but there is https://huggingface.co/alibaba-pai/Wan2.1-Fun-1.3B-InP
+            # This is a hack,
+            wan_config = wan_configs.t2v_1_3B
+            # The following lines are taken from https://github.com/Wan-Video/Wan2.1/blob/main/wan/configs/wan_i2v_14B.py
+            wan_config.clip_model = 'clip_xlm_roberta_vit_h_14'
+            wan_config.clip_dtype = torch.float16
+            wan_config.clip_checkpoint = 'models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth'
+            wan_config.clip_tokenizer = 'xlm-roberta-large'
+        elif self.i2v and model_dim == 5120:
+            wan_config = wan_configs.i2v_14B
+        elif self.flf2v and model_dim == 5120:
+            wan_config = wan_configs.flf2v_14B
+        elif not self.i2v and model_dim == 5120:
+            wan_config = wan_configs.t2v_14B
+        else:
+            raise RuntimeError(f'Could not autodetect model variant. model_dim={model_dim}, i2v={self.i2v}, flf2v={self.flf2v}')
 
-        self.num_train_timesteps = config.num_train_timesteps
-        self.param_dtype = config.param_dtype
-
-        shard_fn = partial(shard_model, device_id=device_id)
+        # This is the outermost class, which isn't a nn.Module
+        t5_model_path = self.model_config['llm_path'] if self.model_config.get('llm_path', None) else os.path.join(ckpt_dir, wan_config.t5_checkpoint)
         self.text_encoder = T5EncoderModel(
-            text_len=config.text_len,
-            dtype=config.t5_dtype,
-            device=torch.device('cpu'),
-            checkpoint_path=os.path.join(checkpoint_dir, config.t5_checkpoint),
-            tokenizer_path=os.path.join(checkpoint_dir, config.t5_tokenizer),
-            shard_fn=shard_fn if t5_fsdp else None,
+            text_len=wan_config.text_len,
+            dtype=dtype,
+            device='cpu',
+            checkpoint_path=t5_model_path,
+            tokenizer_path=os.path.join(ckpt_dir, wan_config.t5_tokenizer),
+            shard_fn=None,
         )
 
-        self.vae_stride = config.vae_stride
-        self.patch_size = config.patch_size
+        # Same here, this isn't a nn.Module.
+        # TODO: by default the VAE is float32, and therefore so are the latents. Do we want to change that?
         self.vae = WanVAE(
-            vae_pth=os.path.join(checkpoint_dir, config.vae_checkpoint),
-            device=self.device)
+            vae_pth=os.path.join(ckpt_dir, wan_config.vae_checkpoint),
+            device='cpu',
+        )
+        # These need to be on the device the VAE will be moved to during caching.
+        self.vae.mean = self.vae.mean.to('cuda')
+        self.vae.std = self.vae.std.to('cuda')
+        self.vae.scale = [self.vae.mean, 1.0 / self.vae.std]
 
+        # CLIP model is always initialized now, as it's needed for reference image conditioning
         self.clip = CLIPModel(
-            dtype=config.clip_dtype,
-            device=self.device,
-            checkpoint_path=os.path.join(checkpoint_dir,
-                                         config.clip_checkpoint),
-            tokenizer_path=os.path.join(checkpoint_dir, config.clip_tokenizer))
-
-        logging.info(f"Creating WanModel from {checkpoint_dir}")
-        self.model = WanModel.from_pretrained(checkpoint_dir)
-        self.model.eval().requires_grad_(False)
-
-        if t5_fsdp or dit_fsdp or use_usp:
-            init_on_cpu = False
-
-        if use_usp:
-            from xfuser.core.distributed import get_sequence_parallel_world_size
-
-            from .distributed.xdit_context_parallel import (
-                usp_attn_forward,
-                usp_dit_forward,
-            )
-            for block in self.model.blocks:
-                block.self_attn.forward = types.MethodType(
-                    usp_attn_forward, block.self_attn)
-            self.model.forward = types.MethodType(usp_dit_forward, self.model)
-            self.sp_size = get_sequence_parallel_world_size()
-        else:
-            self.sp_size = 1
-
-        if dist.is_initialized():
-            dist.barrier()
-        if dit_fsdp:
-            self.model = shard_fn(self.model)
-        else:
-            if not init_on_cpu:
-                self.model.to(self.device)
-
-        self.sample_neg_prompt = config.sample_neg_prompt
-
-    def process_refimg(self, pil_images, target_height=480, target_width=832):
-
-        # 1. Create a white canvas and an empty mask
-        canvas = Image.new("RGB", (target_width, target_height), (255, 255, 255))
-        mask_np = np.zeros((target_height, target_width), dtype=np.uint8)
-
-        if target_width == 832 and target_height == 480:
-            # Horizontal composition: divide into three blocks (left, center, right)
-            block_widths = [277, 278, 277]
-            blocks = [(sum(block_widths[:i]), sum(block_widths[:i+1])) for i in range(3)]
-
-            # If only one image, use center block; otherwise use the first three images
-            indices = [1] if len(pil_images) == 1 else list(range(len(pil_images[:3])))
-            for img_i, block_i in enumerate(indices):
-                pil_img = pil_images[img_i]
-                block_w = block_widths[block_i]
-                x_start, x_end = blocks[block_i]
-                resized_img, resized_mask = self.resize_and_pad(pil_img, target_height=target_height, target_width=block_w)
-                img_pil = Image.fromarray(resized_img.numpy().transpose(1, 2, 0))
-                mask_np[:, x_start:x_end] = resized_mask.numpy()
-                canvas.paste(img_pil, (x_start, 0))
-
-        # 2. Convert the composed image to tensor and return it with its mask
-        np_img = np.asarray(canvas, dtype=np.uint8).transpose(2, 0, 1)  # (C, H, W)
-        out_tensor = torch.from_numpy(np_img)
-        mask_tensor = torch.from_numpy(mask_np)
-
-        # 3. Downsample the mask (stride=8)
-        def downsample_mask(mask_np, factor=8):
-            h, w = mask_np.shape
-            new_h, new_w = h // factor, w // factor
-            downsampled = np.zeros((new_h, new_w), dtype=np.uint8)
-            for i in range(new_h):
-                for j in range(new_w):
-                    patch = mask_np[i*factor:(i+1)*factor, j*factor:(j+1)*factor]
-                    if patch.any():
-                        downsampled[i, j] = 1
-            return torch.from_numpy(downsampled)
-
-        latent_mask_tensor = downsample_mask(mask_np)
-
-        out_pil = Image.fromarray(out_tensor.permute(1, 2, 0).numpy())
-
-        return out_pil, latent_mask_tensor
-    
-    def resize_and_pad(self, pil_img: Image.Image, target_height: int, target_width: int):
-        """
-        Resize the image while preserving aspect ratio, then center-pad with white background.
-        Returns both the padded image and a binary mask indicating valid (non-padded) regions.
-
-        Returns:
-            - torch.Tensor (uint8): image tensor of shape (3, H, W)
-            - torch.Tensor (uint8): mask tensor of shape (H, W), where 1 denotes valid content and 0 denotes padding
-        """
-
-        if pil_img.mode == 'RGBA':
-            # Convert transparent background to white using the alpha channel as a mask
-            background = Image.new("RGB", pil_img.size, (255, 255, 255))
-            background.paste(pil_img, mask=pil_img.split()[3])  # 用 alpha 作为 mask
-            img = background
-        else:
-            img = pil_img.convert("RGB")
-
-        # Resize while preserving aspect ratio
-        img_ratio = img.width / img.height
-        target_ratio = target_width / target_height
-
-        if img_ratio > target_ratio:
-            new_w = target_width
-            new_h = int(new_w / img_ratio)
-        else:
-            new_h = target_height
-            new_w = int(new_h * img_ratio)
-
-        img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
-
-        # Compute padding dimensions
-        pad_w = target_width - new_w
-        pad_h = target_height - new_h
-        padding = (
-            pad_w // 2,
-            pad_h // 2,
-            pad_w - pad_w // 2,
-            pad_h - pad_h // 2,
+            dtype=dtype,
+            device='cpu',
+            checkpoint_path=os.path.join(ckpt_dir, wan_config.clip_checkpoint),
+            tokenizer_path=os.path.join(ckpt_dir, wan_config.clip_tokenizer)
         )
 
-        # Apply padding to both image and mask
-        img = ImageOps.expand(img, padding, fill=(255, 255, 255)) # pad with white
-        mask = Image.new("L", (new_w, new_h), color=1)  # valid region = 1
-        mask = ImageOps.expand(mask, padding, fill=0)   # padded region = 0
+    # delay loading transformer to save RAM
+    def load_diffusion_model(self):
+        dtype = self.model_config['dtype']
+        transformer_dtype = self.model_config.get('transformer_dtype', dtype)
 
-        # Convert to tensors
-        np_img = np.asarray(img, dtype=np.uint8).transpose(2, 0, 1)  # (3, H, W)
-        np_mask = np.asarray(mask, dtype=np.uint8)  # (H, W)
-
-        return torch.from_numpy(np_img), torch.from_numpy(np_mask)
-
-    def generate(self,
-                 input_prompt,
-                 img,
-                 max_area=480 * 832,
-                 frame_num=81,
-                 shift=5.0,
-                 sample_solver='unipc',
-                 sampling_steps=40,
-                 guide_scale=5.0,
-                 n_prompt="",
-                 seed=-1,
-                 offload_model=True):
-        r"""
-        Generates video frames from input reference images and text prompt using diffusion process.
-
-        Args:
-            input_prompt (`str`):
-                Text prompt for content generation.
-            img (PIL.Image.Image):
-                Input image tensor. Shape: [3, H, W]
-            max_area (`int`, *optional*, defaults to 720*1280):
-                Maximum pixel area for latent space calculation. Controls video resolution scaling
-            frame_num (`int`, *optional*, defaults to 81):
-                How many frames to sample from a video. The number should be 4n+1
-            shift (`float`, *optional*, defaults to 5.0):
-                Noise schedule shift parameter. Affects temporal dynamics
-                [NOTE]: If you want to generate a 480p video, it is recommended to set the shift value to 3.0.
-            sample_solver (`str`, *optional*, defaults to 'unipc'):
-                Solver used to sample the video.
-            sampling_steps (`int`, *optional*, defaults to 40):
-                Number of diffusion sampling steps. Higher values improve quality but slow generation
-            guide_scale (`float`, *optional*, defaults 5.0):
-                Classifier-free guidance scale. Controls prompt adherence vs. creativity
-            n_prompt (`str`, *optional*, defaults to ""):
-                Negative prompt for content exclusion. If not given, use `config.sample_neg_prompt`
-            seed (`int`, *optional*, defaults to -1):
-                Random seed for noise generation. If -1, use random seed
-            offload_model (`bool`, *optional*, defaults to True):
-                If True, offloads models to CPU during generation to save VRAM
-
-        Returns:
-            torch.Tensor:
-                Generated video frames tensor. Dimensions: (C, N H, W) where:
-                - C: Color channels (3 for RGB)
-                - N: Number of frames (81)
-                - H: Frame height (from max_area)
-                - W: Frame width from max_area)
-        """
-        
-        img, ref_latent_mask = self.process_refimg(img, target_height=480, target_width=832)
-        img = TF.to_tensor(img).sub_(0.5).div_(0.5).to(self.device)
-
-        F = frame_num
-        h, w = img.shape[1:]
-
-        assert h * w <= max_area, f"h*w={h*w} must be less than max_area={max_area}"
-        assert h % self.vae_stride[1] == 0, f"h={h} must be divisible by stride={self.vae_stride[1]}"
-        assert w % self.vae_stride[2] == 0, f"w={w} must be divisible by stride={self.vae_stride[2]}"
-        lat_h = h // self.vae_stride[1]
-        lat_w = w // self.vae_stride[2]
-
-        max_seq_len = ((F - 1) // self.vae_stride[0] + 1) * lat_h * lat_w // (
-            self.patch_size[1] * self.patch_size[2])
-        max_seq_len = int(math.ceil(max_seq_len / self.sp_size)) * self.sp_size
-
-
-        seed = seed if seed >= 0 else random.randint(0, sys.maxsize)
-        seed_g = torch.Generator(device=self.device)
-        seed_g.manual_seed(seed)
-        noise = torch.randn(
-            16, (F - 1) // 4 + 1,
-            lat_h,
-            lat_w,
-            dtype=torch.float32,
-            generator=seed_g,
-            device=self.device)
-        
-        msk = torch.zeros(1, 81, lat_h, lat_w, device=self.device)
-        msk[:, :1] = ref_latent_mask
-        msk = torch.concat([
-            torch.repeat_interleave(msk[:, 0:1], repeats=4, dim=1), msk[:, 1:]
-        ],dim=1)
-        msk = msk.view(1, msk.shape[1] // 4, 4, lat_h, lat_w)
-        msk = msk.transpose(1, 2)[0]
-
-        if n_prompt == "":
-            n_prompt = self.sample_neg_prompt
-
-        # preprocess
-        if not self.t5_cpu:
-            self.text_encoder.model.to(self.device)
-            context = self.text_encoder([input_prompt], self.device)
-            context_null = self.text_encoder([n_prompt], self.device)
-            if offload_model:
-                self.text_encoder.model.cpu()
+        if transformer_path := self.model_config.get('transformer_path', None):
+            self.transformer = WanModelFromSafetensors.from_pretrained(
+                transformer_path,
+                self.original_model_config_path,
+                torch_dtype=dtype,
+                transformer_dtype=transformer_dtype,
+            )
         else:
-            context = self.text_encoder([input_prompt], torch.device('cpu'))
-            context_null = self.text_encoder([n_prompt], torch.device('cpu'))
-            context = [t.to(self.device) for t in context]
-            context_null = [t.to(self.device) for t in context_null]
+            ckpt_path = Path(self.model_config['ckpt_path'])
+            with init_empty_weights():
+                self.transformer = WanModel.from_config(ckpt_path / 'config.json')
+            state_dict = {}
+            for shard in ckpt_path.glob('*.safetensors'):
+                with safetensors.safe_open(shard, framework="pt", device="cpu") as f:
+                    for key in f.keys():
+                        state_dict[key] = f.get_tensor(key)
+            for name, param in self.transformer.named_parameters():
+                dtype_to_use = dtype if any(keyword in name for keyword in KEEP_IN_HIGH_PRECISION) else transformer_dtype
+                set_module_tensor_to_device(self.transformer, name, device='cpu', dtype=dtype_to_use, value=state_dict[name])
 
-        self.clip.model.to(self.device)
-        clip_context = self.clip.visual([img[:, None, :, :]])
-        if offload_model:
-            self.clip.model.cpu()
+        self.transformer.train()
+        # We'll need the original parameter name for saving, and the name changes once we wrap modules for pipeline parallelism,
+        # so store it in an attribute here. Same thing below if we're training a lora and creating lora weights.
+        for name, p in self.transformer.named_parameters():
+            p.original_name = name
 
-        y = self.vae.encode([
-            torch.concat([
-                torch.nn.functional.interpolate(
-                    img[None].cpu(), size=(h, w), mode='bicubic').transpose(0, 1), torch.zeros(3, F - 1, h, w)], dim=1).to(self.device)])[0]
-        y = torch.concat([msk, y])
+    def __getattr__(self, name):
+        return getattr(self.diffusers_pipeline, name)
 
-        @contextmanager
-        def noop_no_sync():
-            yield
+    def get_vae(self):
+        # Return the actual VAE nn.Module
+        return self.vae.model
 
-        no_sync = getattr(self.model, 'no_sync', noop_no_sync)
+    def get_clip_model(self):
+        # Return the actual CLIP nn.Module
+        return self.clip.model
 
-        # evaluation mode
-        with amp.autocast(dtype=self.param_dtype), torch.no_grad(), no_sync():
+    def get_text_encoders(self):
+        # Return the inner nn.Module
+        return [self.text_encoder.model]
 
-            if sample_solver == 'unipc':
-                sample_scheduler = FlowUniPCMultistepScheduler(
-                    num_train_timesteps=self.num_train_timesteps,
-                    shift=1,
-                    use_dynamic_shifting=False)
-                sample_scheduler.set_timesteps(
-                    sampling_steps, device=self.device, shift=shift)
-                timesteps = sample_scheduler.timesteps
-            elif sample_solver == 'dpm++':
-                sample_scheduler = FlowDPMSolverMultistepScheduler(
-                    num_train_timesteps=self.num_train_timesteps,
-                    shift=1,
-                    use_dynamic_shifting=False)
-                sampling_sigmas = get_sampling_sigmas(sampling_steps, shift)
-                timesteps, _ = retrieve_timesteps(
-                    sample_scheduler,
-                    device=self.device,
-                    sigmas=sampling_sigmas)
-            else:
-                raise NotImplementedError("Unsupported solver.")
+    def save_adapter(self, save_dir, peft_state_dict):
+        self.peft_config.save_pretrained(save_dir)
+        # ComfyUI format.
+        peft_state_dict = {'diffusion_model.'+k: v for k, v in peft_state_dict.items()}
+        safetensors.torch.save_file(peft_state_dict, save_dir / 'adapter_model.safetensors', metadata={'format': 'pt'})
 
-            # sample videos
-            latent = noise
+    def save_model(self, save_dir, diffusers_sd):
+        raise NotImplementedError()
 
-            arg_c = {
-                'context': [context[0]],
-                'clip_fea': clip_context,
-                'seq_len': max_seq_len,
-                'y': [y],
-            }
+    def get_preprocess_media_file_fn(self):
+        def preprocess_media_file(file_path, mask_path, size_bucket):
+            # size_bucket is (width, height, frames)
+            target_w, target_h, target_f = size_bucket
 
-            arg_null = {
-                'context': context_null,
-                'clip_fea': clip_context,
-                'seq_len': max_seq_len,
-                'y': [y],
-            }
+            transform = T.Compose([
+                T.Resize((target_h, target_w), interpolation=T.InterpolationMode.BICUBIC),
+                T.ToTensor(),
+                T.Normalize([0.5], [0.5]) # Normalize to [-1, 1]
+            ])
 
-            if offload_model:
-                torch.cuda.empty_cache()
+            if target_f > 1: # Handle video
+                video_frames = []
+                try:
+                    reader = imageio.v3.get_reader(file_path)
+                    for i, frame in enumerate(reader):
+                        if i >= target_f: break # Limit to target_f frames
+                        pil_frame = Image.fromarray(frame).convert("RGB")
+                        video_frames.append((transform(pil_frame), None))
+                except Exception as e:
+                    logger.warning(f"Could not load video {file_path}: {e}")
+                    return [] # Return empty if loading fails
+                return video_frames
+            else: # Handle image
+                try:
+                    pil_img = Image.open(file_path).convert("RGB")
+                    return [(transform(pil_img), None)]
+                except Exception as e:
+                    logger.warning(f"Could not load image {file_path}: {e}")
+                    return [] # Return empty if loading fails
+        return preprocess_media_file
 
-            self.model.to(self.device)
-            for _, t in enumerate(tqdm(timesteps)):
-                latent_model_input = [latent.to(self.device)]
-                timestep = [t]
+    def get_call_vae_fn(self, vae_nn_module):
+        def fn(tensor):
+            p = next(vae_nn_module.parameters())
+            tensor = tensor.to(p.device, p.dtype)
+            # Use the global vae_encode function, passing the WanVAE instance (self.vae)
+            latents = vae_encode(tensor, self.vae)
+            return {'latents': latents}
+        return fn
 
-                timestep = torch.stack(timestep).to(self.device)
+    def get_call_text_encoder_fn(self, text_encoder_nn_module):
+        def fn(caption, is_video):
+            # Args are lists
+            p = next(text_encoder_nn_module.parameters())
+            ids, mask = self.text_encoder.tokenizer(caption, return_mask=True, add_special_tokens=True)
+            ids = ids.to(p.device)
+            mask = mask.to(p.device)
+            seq_lens = mask.gt(0).sum(dim=1).long()
+            with torch.autocast(device_type=p.device.type, dtype=p.dtype):
+                text_embeds = text_encoder_nn_module(ids, mask)
+                # Assuming no pooled_embeds from T5, return None
+                pooled_embeds = None
+                return {'text_embeds': text_embeds, 'text_seq_lens': seq_lens, 'pooled_embeds': pooled_embeds}
+        return fn
 
-                noise_pred_cond = self.model(
-                    latent_model_input, t=timestep, **arg_c)[0].to(
-                        torch.device('cpu') if offload_model else self.device)
-                if offload_model:
-                    torch.cuda.empty_cache()
-                noise_pred_uncond = self.model(
-                    latent_model_input, t=timestep, **arg_null)[0].to(
-                        torch.device('cpu') if offload_model else self.device)
-                if offload_model:
-                    torch.cuda.empty_cache()
-                noise_pred = noise_pred_uncond + guide_scale * (
-                    noise_pred_cond - noise_pred_uncond)
+    def get_call_clip_fn(self, clip_nn_module):
+        def fn(tensor):
+            p = next(clip_nn_module.parameters())
+            tensor = tensor.to(p.device, p.dtype)
+            # CLIP expects input in [B, 1, C, H, W] format for visual encoder
+            clip_context = clip_nn_module(tensor.unsqueeze(1))
+            return {'clip_context': clip_context}
+        return fn
 
-                latent = latent.to(
-                    torch.device('cpu') if offload_model else self.device)
+    def prepare_inputs(self, inputs, timestep_quantile=None):
+        # GT latents
+        latents = inputs['latents'].float()
 
-                temp_x0 = sample_scheduler.step(
-                    noise_pred.unsqueeze(0),
-                    t,
-                    latent.unsqueeze(0),
-                    return_dict=False,
-                    generator=seed_g)[0]
-                latent = temp_x0.squeeze(0)
+        # Text conditioning
+        text_embeds = inputs['text_embeds']
+        text_seq_lens = inputs['text_seq_lens']
+        # pooled_embeds = inputs['pooled_embeds'] # Currently None from T5
 
-                x0 = [latent.to(self.device)]
-                del latent_model_input, timestep
+        # Reference image conditioning
+        clip_context = inputs['clip_context']
+        y_condition = inputs['y_condition'] # This is the concatenated mask+ref_latents
 
-            if offload_model:
-                self.model.cpu()
-                torch.cuda.empty_cache()
+        bs, channels, num_frames, h, w = latents.shape
 
-            if self.rank == 0:
-                videos = self.vae.decode(x0)
+        # Timestep sampling logic (remains largely the same)
+        timestep_sample_method = self.model_config.get('timestep_sample_method', 'logit_normal')
 
-        del noise, latent
-        del sample_scheduler
-        if offload_model:
-            gc.collect()
-            torch.cuda.synchronize()
-        if dist.is_initialized():
-            dist.barrier()
+        if timestep_sample_method == 'logit_normal':
+            dist = torch.distributions.normal.Normal(0, 1)
+        elif timestep_sample_method == 'uniform':
+            dist = torch.distributions.uniform.Uniform(0, 1)
+        else:
+            raise NotImplementedError()
 
-        return videos[0] if self.rank == 0 else None
+        if timestep_quantile is not None:
+            t = dist.icdf(torch.full((bs,), timestep_quantile, device=latents.device))
+        else:
+            t = dist.sample((bs,)).to(latents.device)
+
+        if timestep_sample_method == 'logit_normal':
+            sigmoid_scale = self.model_config.get('sigmoid_scale', 1.0)
+            t = t * sigmoid_scale
+            t = torch.sigmoid(t)
+
+        if shift := self.model_config.get('shift', None):
+            t = (t * shift) / (1 + (shift - 1) * t)
+
+        x_1 = latents
+        x_0 = torch.randn_like(x_1)
+        t_expanded = t.view(-1, 1, 1, 1, 1)
+        x_t = (1 - t_expanded) * x_1 + t_expanded * x_0
+        target = x_0 - x_1
+
+        # timestep input to model needs to be in range [0, 1000]
+        t = t * 1000
+
+        # Align with InitialLayer's expected inputs:
+        # x: noisy_latents (x_t)
+        # y: y_condition (mask + ref_latents from reference image processing)
+        # t: t (timestep)
+        # context: text_embeds
+        # text_seq_lens: text_seq_lens
+        # clip_fea: clip_context
+
+        return (
+            (x_t, y_condition, t, text_embeds, text_seq_lens, clip_context),
+            (target, None), # label (mask is None for GT, or handle if needed)
+        )
+
+    def to_layers(self):
+        transformer = self.transformer
+        layers = [InitialLayer(transformer)]
+        for i, block in enumerate(transformer.blocks):
+            layers.append(TransformerLayer(block, i, self.offloader))
+        layers.append(FinalLayer(transformer))
+        return layers
+
+    def enable_block_swap(self, blocks_to_swap):
+        transformer = self.transformer
+        blocks = transformer.blocks
+        num_blocks = len(blocks)
+        assert (
+            blocks_to_swap <= num_blocks - 2
+        ), f'Cannot swap more than {num_blocks - 2} blocks. Requested {blocks_to_swap} blocks to swap.'
+        self.offloader = ModelOffloader(
+            'TransformerBlock', blocks, num_blocks, blocks_to_swap, True, torch.device('cuda'), self.config['reentrant_activation_checkpointing']
+        )
+        transformer.blocks = None
+        transformer.to('cuda')
+        transformer.blocks = blocks
+        self.prepare_block_swap_training()
+        print(f'Block swap enabled. Swapping {blocks_to_swap} blocks out of {num_blocks} blocks.')
+
+    def prepare_block_swap_training(self):
+        self.offloader.enable_block_swap()
+        self.offloader.set_forward_only(False)
+        self.offloader.prepare_block_devices_before_forward()
+
+    def prepare_block_swap_inference(self, disable_block_swap=False):
+        if disable_block_swap:
+            self.offloader.disable_block_swap()
+        self.offloader.set_forward_only(True)
+        self.offloader.prepare_block_devices_before_forward()
+
+
+class InitialLayer(nn.Module):
+    def __init__(self, model):
+        super().__init__()
+        self.patch_embedding = model.patch_embedding
+        self.time_embedding = model.time_embedding
+        self.text_embedding = model.text_embedding
+        self.time_projection = model.time_projection
+        self.i2v = (model.model_type == 'i2v')
+        self.flf2v = (model.model_type == 'flf2v')
+        if self.i2v or self.flf2v:
+            self.img_emb = model.img_emb
+        self.model = [model]
+
+    def __getattr__(self, name):
+        return getattr(self.model[0], name)
+
+    @torch.autocast('cuda', dtype=AUTOCAST_DTYPE)
+    def forward(self, inputs):
+        for item in inputs:
+            if torch.is_floating_point(item):
+                item.requires_grad_(True)
+
+        # Unpack inputs according to prepare_inputs order
+        x, y_condition, t, context, text_seq_lens, clip_fea = inputs
+        
+        bs, channels, f, h, w = x.shape
+        
+        # Original logic for i2v/flf2v, now using y_condition
+        # y_condition already contains the mask and ref_latents concatenated
+        # The original code had: mask = torch.zeros((bs, 4, f, h, w), device=x.device, dtype=x.dtype)
+        # mask[:, :, 0, ...] = 1
+        # if self.flf2v: mask[:, :, -1, ...] = 1
+        # y = torch.cat([mask, y], dim=1)
+        # x = [torch.cat([u, v], dim=0) for u, v in zip(x, y)]
+        # Now, y_condition is already prepared as the 'y' input for the model
+        # We need to ensure x is a list of tensors for the loop below
+        x_list = [x[i:i+1] for i in range(bs)] # Convert batch to list of single-item tensors
+        y_condition_list = [y_condition[i:i+1] for i in range(bs)]
+        x = [torch.cat([u, v], dim=1) for u, v in zip(x_list, y_condition_list)]
+
+        # embeddings
+        x = [self.patch_embedding(u.unsqueeze(0)) for u in x]
+        grid_sizes = torch.stack(
+            [torch.tensor(u.shape[2:], dtype=torch.long) for u in x])
+        x = [u.flatten(2).transpose(1, 2) for u in x]
+        seq_lens = torch.tensor([u.size(1) for u in x], dtype=torch.long)
+        seq_len = seq_lens.max()
+        x = torch.cat([
+            torch.cat([u, u.new_zeros(1, seq_len - u.size(1), u.size(2))],
+                      dim=1) for u in x
+        ])
+
+        # time embeddings
+        e = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t).to(x.device, torch.float32))
+        e0 = self.time_projection(e).unflatten(1, (6, self.dim))
+
+        # context
+        # context_lens is not directly used here, but passed through
+        context_lens = text_seq_lens # Use text_seq_lens for context_lens
+        context = self.text_embedding(
+            torch.stack([
+                torch.cat(
+                    [u, u.new_zeros(self.text_len - u.size(0), u.size(1))])
+                for u in context
+            ]))
+
+        # CLIP conditioning
+        if clip_fea is not None and clip_fea.numel() > 0: # Check if clip_fea is not empty
+            if self.flf2v:
+                self.img_emb.emb_pos.data = self.img_emb.emb_pos.data.to(clip_fea.device, torch.float32)
+                clip_fea = clip_fea.view(-1, 257, 1280)
+            context_clip = self.img_emb(clip_fea)  # bs x 257 (x2) x dim
+            context = torch.concat([context_clip, context], dim=1)
+
+        # pipeline parallelism needs everything on the GPU
+        seq_lens = seq_lens.to(x.device)
+        grid_sizes = grid_sizes.to(x.device)
+
+        return make_contiguous(x, e, e0, seq_lens, grid_sizes, self.freqs, context)
+
+
+class TransformerLayer(nn.Module):
+    def __init__(self, block, block_idx, offloader):
+        super().__init__()
+        self.block = block
+        self.block_idx = block_idx
+        self.offloader = offloader
+
+    @torch.autocast('cuda', dtype=AUTOCAST_DTYPE)
+    def forward(self, inputs):
+        x, e, e0, seq_lens, grid_sizes, freqs, context = inputs
+
+        self.offloader.wait_for_block(self.block_idx)
+        x = self.block(x, e0, seq_lens, grid_sizes, freqs, context, None)
+        self.offloader.submit_move_blocks_forward(self.block_idx)
+
+        return make_contiguous(x, e, e0, seq_lens, grid_sizes, freqs, context)
+
+
+class FinalLayer(nn.Module):
+    def __init__(self, model):
+        super().__init__()
+        self.head = model.head
+        self.model = [model]
+
+    def __getattr__(self, name):
+        return getattr(self.model[0], name)
+
+    @torch.autocast('cuda', dtype=AUTOCAST_DTYPE)
+    def forward(self, inputs):
+        x, e, e0, seq_lens, grid_sizes, freqs, context = inputs
+        x = self.head(x, e)
+        x = self.unpatchify(x, grid_sizes)
+        return torch.stack(x, dim=0)

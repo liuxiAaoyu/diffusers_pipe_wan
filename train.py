@@ -1,8 +1,8 @@
-import debugpy
+# import debugpy
 
-debugpy.listen(("0.0.0.0", 5678))
-print("Debugger attached, running…")
-debugpy.wait_for_client()  # 连接前阻塞，可选
+# debugpy.listen(("0.0.0.0", 5778))
+# print("Debugger attached, running…")
+# debugpy.wait_for_client()  # 连接前阻塞，可选
 
 
 import argparse
@@ -60,7 +60,7 @@ parser.add_argument(
 )
 parser.add_argument('--cache_only', action='store_true', default=None, help='Cache model inputs then exit.')
 parser.add_argument('--i_know_what_i_am_doing', action='store_true', default=None, help="Skip certain checks and overrides. You may end up using settings that won't work.")
-parser.add_argument('--master_port', type=int, default=29500, help='Master port for distributed training')
+parser.add_argument('--master_port', type=int, default=29501, help='Master port for distributed training')
 parser.add_argument('--dump_dataset', type=Path, default=None, help='Decode cached latents and dump the dataset to this directory.')
 parser = deepspeed.add_config_arguments(parser)
 args = parser.parse_args()
@@ -348,7 +348,7 @@ if __name__ == '__main__':
     elif model_type == 'magref':
         from models import magref
 
-        model = magref.MagRefModel(config)
+        model = magref.WanPipeline(config)
     else:
         raise NotImplementedError(f'Model type {model_type} is not implemented')
 

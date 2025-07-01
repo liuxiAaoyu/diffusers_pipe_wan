@@ -11,8 +11,7 @@ export NCCL_IB_DISABLE=1                     # 关掉 InfiniBand / RoCE 探测
 
 # ③ 启动 DeepSpeed
 deepspeed \
-  --include localhost:2 \
+  --include localhost:1 \
   train.py \
   --deepspeed \
-  --config examples/magref_wan_14b_min_vram.toml \
-  --regenerate_cache
+  --config examples/magref_wan_14b_min_vram.toml

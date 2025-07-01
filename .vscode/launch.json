@@ -20,7 +20,7 @@
             "request": "attach",
             "connect": {
                 "host": "127.0.0.1", // VS Code server 与脚本同机
-                "port": 5678
+                "port": 5778
             },
             "justMyCode": false
         }
