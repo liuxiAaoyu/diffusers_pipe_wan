@@ -17,7 +17,8 @@ from PIL import Image
 import imageio
 
 from models.base import BasePipeline, PreprocessMediaFile, make_contiguous
-from utils.common import AUTOCAST_DTYPE, VIDEO_EXTENSIONS, logger
+import logging
+from utils.common import AUTOCAST_DTYPE, VIDEO_EXTENSIONS
 from utils.offloading import ModelOffloader
 import wan
 from wan.modules.t5 import T5Encoder, T5Decoder, T5Model
@@ -446,7 +447,7 @@ class WanPipeline(BasePipeline):
 
         # CLIP model is always initialized now, as it's needed for reference image conditioning
         self.clip = CLIPModel(
-            dtype=dtype,
+            dtype=torch.float32, # <--- Force CLIP to use float32
             device='cpu',
             checkpoint_path=os.path.join(ckpt_dir, wan_config.clip_checkpoint),
             tokenizer_path=os.path.join(ckpt_dir, wan_config.clip_tokenizer)
@@ -550,7 +551,6 @@ class WanPipeline(BasePipeline):
 
     def get_call_text_encoder_fn(self, text_encoder_nn_module):
         def fn(caption, is_video):
-            # Args are lists
             p = next(text_encoder_nn_module.parameters())
             ids, mask = self.text_encoder.tokenizer(caption, return_mask=True, add_special_tokens=True)
             ids = ids.to(p.device)
@@ -558,8 +558,16 @@ class WanPipeline(BasePipeline):
             seq_lens = mask.gt(0).sum(dim=1).long()
             with torch.autocast(device_type=p.device.type, dtype=p.dtype):
                 text_embeds = text_encoder_nn_module(ids, mask)
-                # Assuming no pooled_embeds from T5, return None
-                pooled_embeds = None
+                
+                # If text_embeds is a list of tensors (e.g., from T5EncoderModel's __call__), stack them.
+                # Otherwise, it's already a single tensor.
+                if isinstance(text_embeds, list):
+                    text_embeds = torch.stack(text_embeds)
+
+                # Create a dummy pooled_embeds tensor if T5 doesn't provide it
+                # Assuming pooled_embeds should have shape [batch_size, embedding_dim]
+                pooled_embeds = torch.zeros(text_embeds.shape[0], text_embeds.shape[-1], device=text_embeds.device, dtype=text_embeds.dtype)
+                
                 return {'text_embeds': text_embeds, 'text_seq_lens': seq_lens, 'pooled_embeds': pooled_embeds}
         return fn
 
@@ -568,7 +576,24 @@ class WanPipeline(BasePipeline):
             p = next(clip_nn_module.parameters())
             tensor = tensor.to(p.device, p.dtype)
             # CLIP expects input in [B, 1, C, H, W] format for visual encoder
-            clip_context = clip_nn_module(tensor.unsqueeze(1))
+            # CLIP models typically expect 224x224 or 336x336 input resolution.
+            # We need to resize the 1024x1024 canvas to the expected CLIP input size.
+            # The CLIP model's visual encoder usually has an input_resolution attribute.
+            # Let's assume a common CLIP input size like 224 for now, or try to infer it.
+            # From wan_configs.py, clip_image_size is 224.
+            clip_input_size = 224 # Or get from self.config.clip_image_size if available
+
+            # Resize the tensor to CLIP's expected input size
+            # tensor is [B, C, H, W], where B=1
+            resized_tensor = F.interpolate(tensor, size=(clip_input_size, clip_input_size), mode='bicubic', align_corners=False)
+
+            clip_context = clip_nn_module.visual(resized_tensor)
+            
+            # Explicitly convert the output to float32
+            clip_context = clip_context.to(torch.float32) # Ensure output is float32
+            
+            # Ensure clip_context is float32 before returning
+            clip_context = clip_context.to(torch.float32) # <--- Add this line # <--- Change here: removed .unsqueeze(1)
             return {'clip_context': clip_context}
         return fn
 
@@ -709,7 +734,7 @@ class InitialLayer(nn.Module):
         x = [torch.cat([u, v], dim=1) for u, v in zip(x_list, y_condition_list)]
 
         # embeddings
-        x = [self.patch_embedding(u.unsqueeze(0)) for u in x]
+        x = [self.patch_embedding(u) for u in x] # <--- Removed .unsqueeze(0)
         grid_sizes = torch.stack(
             [torch.tensor(u.shape[2:], dtype=torch.long) for u in x])
         x = [u.flatten(2).transpose(1, 2) for u in x]
@@ -745,6 +770,7 @@ class InitialLayer(nn.Module):
         # pipeline parallelism needs everything on the GPU
         seq_lens = seq_lens.to(x.device)
         grid_sizes = grid_sizes.to(x.device)
+        self.freqs = self.freqs.to(x.device) # <--- Add this line
 
         return make_contiguous(x, e, e0, seq_lens, grid_sizes, self.freqs, context)
 

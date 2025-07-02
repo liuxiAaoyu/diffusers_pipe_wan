@@ -22,7 +22,7 @@ path = "./datasets_all"
 
 # Specifies the metadata file that defines the entire dataset. Each line
 # in this file corresponds to one training sample.
-metadata_file = "training_data.jsonl"
+metadata_file = "training_data_mini.jsonl"
 
 # Number of times the dataset is repeated in one epoch.
 num_repeats = 1

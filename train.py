@@ -1,6 +1,6 @@
 # import debugpy
 
-# debugpy.listen(("0.0.0.0", 5778))
+# debugpy.listen(("0.0.0.0", 5779))
 # print("Debugger attached, running…")
 # debugpy.wait_for_client()  # 连接前阻塞，可选
 
@@ -29,7 +29,9 @@ from tqdm import tqdm
 import multiprocess as mp
 import numpy as np
 
-from utils import dataset as dataset_util
+# Import both dataset utilities
+import utils.dataset
+import utils.dataset_jsonl
 from utils import common
 from utils.common import is_main_process, get_rank, DTYPE_MAP, empty_cuda_cache
 import utils.saver
@@ -363,6 +365,22 @@ if __name__ == '__main__':
 
     with open(config['dataset']) as f:
         dataset_config = toml.load(f)
+
+    # --- Dynamic dataset_util selection logic ---
+    use_jsonl_dataset = False
+    for directory_config in dataset_config.get('directory', []):
+        if 'metadata_file' in directory_config:
+            use_jsonl_dataset = True
+            break
+
+    if use_jsonl_dataset:
+        dataset_util = utils.dataset_jsonl
+        print("Using dataset_jsonl for data loading.")
+    else:
+        dataset_util = utils.dataset
+        print("Using default dataset for data loading.")
+    # --- End dynamic dataset_util selection logic ---
+
     gradient_release = config['optimizer'].get('gradient_release', False)
     ds_config = {
         'train_micro_batch_size_per_gpu': config.get('micro_batch_size_per_gpu', 1),
@@ -387,7 +405,23 @@ if __name__ == '__main__':
             config_path = eval_dataset['config']
         with open(config_path) as f:
             eval_dataset_config = toml.load(f)
-        eval_data_map[name] = dataset_util.Dataset(eval_dataset_config, model, skip_dataset_validation=args.i_know_what_i_am_doing)
+        
+        # --- Dynamic dataset_util selection for eval datasets ---
+        eval_use_jsonl_dataset = False
+        for eval_directory_config in eval_dataset_config.get('directory', []):
+            if 'metadata_file' in eval_directory_config:
+                eval_use_jsonl_dataset = True
+                break
+        
+        if eval_use_jsonl_dataset:
+            eval_dataset_util = utils.dataset_jsonl
+            print(f"Using dataset_jsonl for eval dataset {name}.")
+        else:
+            eval_dataset_util = utils.dataset
+            print(f"Using default dataset for eval dataset {name}.")
+        # --- End dynamic dataset_util selection for eval datasets ---
+
+        eval_data_map[name] = eval_dataset_util.Dataset(eval_dataset_config, model, skip_dataset_validation=args.i_know_what_i_am_doing)
         dataset_manager.register(eval_data_map[name])
 
     # For testing
@@ -426,37 +460,6 @@ if __name__ == '__main__':
     #         break
     #     count += 1
     # quit()
-
-    if args.dump_dataset:
-        # only works for flux
-        import torchvision
-
-        dataset_manager.cache(unload_models=False)
-        if is_main_process():
-            with torch.no_grad():
-                os.makedirs(args.dump_dataset, exist_ok=True)
-                vae = model.vae.to('cuda')
-                train_data.post_init(
-                    0,
-                    1,
-                    1,
-                    1,
-                    1,
-                )
-                for i, item in enumerate(train_data):
-                    latents = item['latents']
-                    latents = latents / vae.config.scaling_factor
-                    if hasattr(vae.config, 'shift_factor') and vae.config.shift_factor is not None:
-                        latents = latents + vae.config.shift_factor
-                    img = vae.decode(latents.to(vae.device, vae.dtype)).sample.to(torch.float32)
-                    img = img.squeeze(0)
-                    img = ((img + 1) / 2).clamp(0, 1)
-                    pil_img = torchvision.transforms.functional.to_pil_image(img)
-                    pil_img.save(args.dump_dataset / f'{i}.png')
-                    if i >= 100:
-                        break
-        dist.barrier()
-        quit()
 
     dataset_manager.cache()
     if args.cache_only:
@@ -740,7 +743,7 @@ if __name__ == '__main__':
     eval_dataloaders = {
         # Set num_dataloader_workers=0 so dataset iteration is completely deterministic.
         # We want the exact same noise for each image, each time, for a stable validation loss.
-        name: dataset_util.PipelineDataLoader(eval_data, model_engine, config['eval_gradient_accumulation_steps'], model, num_dataloader_workers=0)
+        name: eval_dataset_util.PipelineDataLoader(eval_data, model_engine, config['eval_gradient_accumulation_steps'], model, num_dataloader_workers=0)
         for name, eval_data in eval_data_map.items()
     }
 
