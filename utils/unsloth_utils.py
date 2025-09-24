@@ -54,9 +54,15 @@ class Unsloth_Offloaded_Gradient_Checkpointer(torch.autograd.Function):
         output_tensors = []
         grad_tensors = []
         for out, grad in zip(outputs, grads):
-            if out.requires_grad:
-                output_tensors.append(out)
-                grad_tensors.append(grad)
+            # if isinstance(out,list):
+            #     for _t in out:
+            #         if _t.requires_grad:
+            #             output_tensors.append(_t)
+            #             grad_tensors.append(grad)
+            # else:
+                if out.requires_grad:
+                    output_tensors.append(out)
+                    grad_tensors.append(grad)
         torch.autograd.backward(output_tensors, grad_tensors)
         return (None,) + tuple(input.grad for input in inputs)
 

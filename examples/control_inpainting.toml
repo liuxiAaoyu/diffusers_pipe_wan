@@ -1,0 +1,54 @@
+# This configuration should allow you to train Magref-Wan 14b i2v on 512x512x81 sized videos (or varying aspect ratios of the same size), with 24GB VRAM.
+
+# change this
+output_dir = '/GPFS/xy/code/_train/diffusion-pipe/outputs_magref'
+# and this
+dataset = '/GPFS/xy/code/_train/diffusion-pipe/examples/magref_dataset.toml'
+
+# training settings
+epochs = 10000
+micro_batch_size_per_gpu = 8
+pipeline_stages = 1
+gradient_accumulation_steps = 1
+gradient_clipping = 1
+warmup_steps = 10
+
+# eval settings
+eval_every_n_epochs = 1000
+eval_every_n_steps = 99999999
+eval_before_first_step = true
+eval_micro_batch_size_per_gpu = 1
+eval_gradient_accumulation_steps = 1
+
+# misc settings
+#save_every_n_epochs = 5
+save_every_n_steps = 100
+checkpoint_every_n_minutes = 2000
+activation_checkpointing = 'unsloth'
+partition_method = 'parameters'
+save_dtype = 'bfloat16'
+caching_batch_size = 1
+steps_per_print = 1
+video_clip_mode = 'single_beginning'
+#blocks_to_swap = 32
+
+[model]
+type = 'wan_control'
+ckpt_path = '/GPFS/huggingface/hub/models--alibaba-pai--Wan2.1-Fun-V1.1-14B-Control/snapshots/16da07e0a3d8a13bc0d2558beaa400c9faf46034//'
+#transformer_path = '/GPFS/xy/code/_train/diffusion-pipe/outputs_magref/20250809_13-26-34/step2500/model.safetensors'
+dtype = 'bfloat16'
+transformer_dtype = 'bfloat16'
+timestep_sample_method = 'logit_normal'
+
+#[adapter]
+#type = 'lora'
+#rank = 32
+#dtype = 'bfloat16'
+#init_from_existing = '/GPFS/xy/code/_train/diffusion-pipe/outputs_magref/20250709_09-06-36/step200'
+
+[optimizer]
+type = 'adamw8bitkahan'
+lr = 1e-5
+betas = [0.9, 0.99]
+weight_decay = 0.01
+stabilize = false

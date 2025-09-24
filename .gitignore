@@ -164,3 +164,6 @@ datasets/
 outputs*/
 samples/
 datasets*
+diffusers
+tmp
+nccl-tests

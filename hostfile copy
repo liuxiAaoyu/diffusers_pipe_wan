@@ -1,0 +1,908 @@
+10.10.60.7: /GPFS/xy/code/_train/diffusion-pipe/utils/../submodules/Wan2_1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+10.10.60.7:   @amp.autocast(enabled=False)
+10.10.60.7: /GPFS/xy/code/_train/diffusion-pipe/utils/../submodules/Wan2_1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+10.10.60.7:   @amp.autocast(enabled=False)
+10.10.60.6: [2025-07-28 10:36:06,847] [INFO] [comm.py:637:init_distributed] cdb=None
+10.10.60.7: /GPFS/xy/code/_train/diffusion-pipe/utils/../submodules/Wan2_1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+10.10.60.7:   @amp.autocast(enabled=False)
+10.10.60.7: /GPFS/xy/code/_train/diffusion-pipe/utils/../submodules/Wan2_1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+10.10.60.7:   @amp.autocast(enabled=False)
+10.10.60.7: /GPFS/xy/code/_train/diffusion-pipe/utils/../submodules/Wan2_1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+10.10.60.7:   @amp.autocast(enabled=False)
+10.10.60.7: /GPFS/xy/code/_train/diffusion-pipe/utils/../submodules/Wan2_1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+10.10.60.7:   @amp.autocast(enabled=False)
+10.10.60.7: world_size 8, rank7, local_rank1
+10.10.60.7: world_size 8, rank4, local_rank4
+10.10.60.7: world_size 8, rank3, local_rank3
+10.10.60.7: world_size 8, rank2, local_rank2
+10.10.60.7: world_size 8, rank6, local_rank0
+10.10.60.7: [2025-07-28 10:36:07,138] [INFO] [comm.py:637:init_distributed] cdb=None
+10.10.60.7: world_size 8, rank5, local_rank5
+10.10.60.7: [2025-07-28 10:36:07,376] [INFO] [comm.py:637:init_distributed] cdb=None
+10.10.60.7: [2025-07-28 10:36:07,393] [INFO] [comm.py:637:init_distributed] cdb=None
+10.10.60.7: [2025-07-28 10:36:07,393] [INFO] [comm.py:637:init_distributed] cdb=None
+10.10.60.7: [2025-07-28 10:36:07,396] [INFO] [comm.py:637:init_distributed] cdb=None
+10.10.60.7: [2025-07-28 10:36:07,400] [INFO] [comm.py:637:init_distributed] cdb=None
+10.10.60.6: Using default dataset for data loading.
+10.10.60.6: loading dataset json file
+10.10.60.7: Using default dataset for data loading.
+10.10.60.7: loading dataset json file
+10.10.60.7: Using default dataset for data loading.
+10.10.60.7: loading dataset json file
+10.10.60.7: Using default dataset for data loading.
+10.10.60.7: loading dataset json file
+10.10.60.7: Using default dataset for data loading.
+10.10.60.7: loading dataset json file
+10.10.60.7: Using default dataset for data loading.
+10.10.60.7: loading dataset json file
+10.10.60.7: Using default dataset for data loading.
+10.10.60.7: loading dataset json file
+10.10.60.6: Using default dataset for data loading.
+10.10.60.6: loading dataset json file
+10.10.60.7: 285750
+10.10.60.7: 285750
+10.10.60.7: 285750
+10.10.60.6: 285750
+10.10.60.7: 285750
+10.10.60.7: 285750
+10.10.60.7: 285750
+10.10.60.6: 285750
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.7:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.7:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.7:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.6: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.6:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.7:   warnings.warn(  # warn only once
+10.10.60.7: [rank5]:[W728 10:36:24.319705166 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 5]  using GPU 5 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.7:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.7:   warnings.warn(  # warn only once
+10.10.60.7: [rank3]:[W728 10:36:24.337252862 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 3]  using GPU 3 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.7:   warnings.warn(  # warn only once
+10.10.60.7: [rank4]:[W728 10:36:24.348494656 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 4]  using GPU 4 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.7:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.7:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.6: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.6:   warnings.warn(  # warn only once
+10.10.60.6: [rank1]:[W728 10:36:24.592402894 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.7:   warnings.warn(  # warn only once
+10.10.60.7: [rank6]:[W728 10:36:24.676763544 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 6]  using GPU 0 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.7:   warnings.warn(  # warn only once
+10.10.60.7: [rank2]:[W728 10:36:24.717634713 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.6: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.vace_model.VaceWanModel'>.load_config(...) followed by <class 'wan.modules.vace_model.VaceWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+10.10.60.6:   deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+10.10.60.7: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.7:   warnings.warn(  # warn only once
+10.10.60.7: [rank7]:[W728 10:36:24.749183157 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 7]  using GPU 1 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.6: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+10.10.60.6:   warnings.warn(  # warn only once
+10.10.60.6: [rank0]:[W728 10:36:24.141907178 ProcessGroupNCCL.cpp:4718] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can pecify device_id in init_process_group() to force use of a particular device.
+10.10.60.6: node-6:2508428:2508428 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.6: node-6:2508428:2508428 [0] NCCL INFO Bootstrap: Using bond0:10.10.60.6<0>
+10.10.60.6: node-6:2508428:2508428 [0] NCCL INFO cudaDriverVersion 12020
+10.10.60.6: node-6:2508428:2508428 [0] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.6: node-6:2508428:2508428 [0] NCCL INFO Comm config Blocking set to 1
+10.10.60.6: node-6:2508429:2508429 [1] NCCL INFO cudaDriverVersion 12020
+10.10.60.6: node-6:2508429:2508429 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.6: node-6:2508429:2508429 [1] NCCL INFO Bootstrap: Using bond0:10.10.60.6<0>
+10.10.60.6: node-6:2508429:2508429 [1] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.6: node-6:2508429:2508429 [1] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88326:88326 [3] NCCL INFO cudaDriverVersion 12020
+10.10.60.7: node-7:88326:88326 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88330:88330 [1] NCCL INFO cudaDriverVersion 12020
+10.10.60.7: node-7:88330:88330 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88327:88327 [4] NCCL INFO cudaDriverVersion 12020
+10.10.60.7: node-7:88327:88327 [4] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88328:88328 [5] NCCL INFO cudaDriverVersion 12020
+10.10.60.7: node-7:88328:88328 [5] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88325:88325 [2] NCCL INFO cudaDriverVersion 12020
+10.10.60.7: node-7:88325:88325 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88329:88329 [0] NCCL INFO cudaDriverVersion 12020
+10.10.60.7: node-7:88329:88329 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88326:88326 [3] NCCL INFO Bootstrap: Using bond0:10.10.60.7<0>
+10.10.60.7: node-7:88326:88326 [3] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.7: node-7:88330:88330 [1] NCCL INFO Bootstrap: Using bond0:10.10.60.7<0>
+10.10.60.7: node-7:88328:88328 [5] NCCL INFO Bootstrap: Using bond0:10.10.60.7<0>
+10.10.60.7: node-7:88330:88330 [1] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.7: node-7:88328:88328 [5] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.7: node-7:88329:88329 [0] NCCL INFO Bootstrap: Using bond0:10.10.60.7<0>
+10.10.60.7: node-7:88327:88327 [4] NCCL INFO Bootstrap: Using bond0:10.10.60.7<0>
+10.10.60.7: node-7:88325:88325 [2] NCCL INFO Bootstrap: Using bond0:10.10.60.7<0>
+10.10.60.7: node-7:88329:88329 [0] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.7: node-7:88325:88325 [2] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.7: node-7:88327:88327 [4] NCCL INFO NCCL version 2.26.2+cuda12.2
+10.10.60.7: node-7:88328:88328 [5] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88330:88330 [1] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88325:88325 [2] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88327:88327 [4] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88326:88326 [3] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88329:88329 [0] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.7<0>
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO Using network Socket
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.6<0>
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO Using network Socket
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.7<0>
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.7<0>
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO Using network Socket
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO Using network Socket
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.7<0>
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.7<0>
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO Using network Socket
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO Using network Socket
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.7<0>
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO Using network Socket
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO ncclCommInitRankConfig comm 0x55fb5c0c8ff0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 42000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO ncclCommInitRankConfig comm 0x55a9e395b610 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId ad000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO ncclCommInitRankConfig comm 0x5568faf76eb0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 61000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO ncclCommInitRankConfig comm 0x5576d1416180 rank 6 nranks 8 cudaDev 0 nvmlDev 0 busId 3d000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO ncclCommInitRankConfig comm 0x563db90981c0 rank 7 nranks 8 cudaDev 1 nvmlDev 1 busId 42000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO ncclCommInitRankConfig comm 0x557eb82796d0 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 67000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO ncclCommInitRankConfig comm 0x55b147c53dd0 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId b1000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO NET/Socket : Using [0]bond0:10.10.60.6<0>
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Using network Socket
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO ncclCommInitRankConfig comm 0x5593378ba880 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3d000 commId 0xba299e0b1aa401fd - Init START
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO RAS client listening socket at ::1<28028>
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO Bootstrap timings total 0.459740 (create 0.000017, send 0.000123, recv 0.459041, ring 0.000231, delay 0.000000)
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO Bootstrap timings total 0.460250 (create 0.000019, send 0.000113, recv 0.000700, ring 0.458758, delay 0.000000)
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Bootstrap timings total 0.000867 (create 0.000024, send 0.000106, recv 0.000198, ring 0.000209, delay 0.000000)
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO Bootstrap timings total 0.492451 (create 0.000020, send 0.036094, recv 0.000041, ring 0.000182, delay 0.000000)
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO Bootstrap timings total 0.459402 (create 0.000018, send 0.000087, recv 0.000206, ring 0.458773, delay 0.000000)
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO Bootstrap timings total 0.468117 (create 0.000020, send 0.000138, recv 0.008795, ring 0.458894, delay 0.000000)
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO Bootstrap timings total 0.460964 (create 0.000016, send 0.000127, recv 0.001472, ring 0.455988, delay 0.000000)
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO Bootstrap timings total 0.459768 (create 0.000017, send 0.000117, recv 0.000355, ring 0.458949, delay 0.000000)
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Setting affinity for GPU 0 to ffffffff,00000000,ffffffff
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO Setting affinity for GPU 1 to ffffffff,00000000,ffffffff
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO Setting affinity for GPU 4 to ffffffff,00000000,ffffffff,00000000
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO NVLS multicast support is not available on dev 4
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO Setting affinity for GPU 3 to ffffffff,00000000,ffffffff
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO NVLS multicast support is not available on dev 3
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO NCCL_P2P_LEVEL set by environment to NVL
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO Setting affinity for GPU 0 to ffffffff,00000000,ffffffff
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO NVLS multicast support is not available on dev 0
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO Setting affinity for GPU 2 to ffffffff,00000000,ffffffff
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO NVLS multicast support is not available on dev 2
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO Setting affinity for GPU 5 to ffffffff,00000000,ffffffff,00000000
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO Setting affinity for GPU 1 to ffffffff,00000000,ffffffff
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO NVLS multicast support is not available on dev 5
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO NVLS multicast support is not available on dev 1
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO comm 0x5576d1416180 rank 6 nRanks 8 nNodes 2 localRanks 6 localRank 4 MNNVL 0
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO Trees [0] 7/-1/-1->6->3 [1] 7/-1/-1->6->3
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO P2P Chunksize set to 131072
+10.10.60.7: node-7:88329:89387 [0] NCCL INFO [Proxy Service] Device 0 CPU core 26
+10.10.60.7: node-7:88329:89388 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 91
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO comm 0x563db90981c0 rank 7 nRanks 8 nNodes 2 localRanks 6 localRank 5 MNNVL 0
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO Trees [0] 4/-1/-1->7->6 [1] 4/-1/-1->7->6
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO P2P Chunksize set to 131072
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO comm 0x55b147c53dd0 rank 5 nRanks 8 nNodes 2 localRanks 6 localRank 3 MNNVL 0
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO comm 0x55a9e395b610 rank 4 nRanks 8 nNodes 2 localRanks 6 localRank 2 MNNVL 0
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO comm 0x5568faf76eb0 rank 2 nRanks 8 nNodes 2 localRanks 6 localRank 0 MNNVL 0
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO comm 0x557eb82796d0 rank 3 nRanks 8 nNodes 2 localRanks 6 localRank 1 MNNVL 0
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO Trees [0] 5/-1/-1->4->7 [1] 5/-1/-1->4->7
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO Trees [0] -1/-1/-1->5->4 [1] -1/-1/-1->5->4
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO P2P Chunksize set to 131072
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO P2P Chunksize set to 131072
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO Trees [0] 3/-1/-1->2->0 [1] 3/0/-1->2->-1
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO Trees [0] 6/-1/-1->3->2 [1] 6/-1/-1->3->2
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO P2P Chunksize set to 131072
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO P2P Chunksize set to 131072
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO comm 0x55fb5c0c8ff0 rank 1 nRanks 8 nNodes 2 localRanks 2 localRank 1 MNNVL 0
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO comm 0x5593378ba880 rank 0 nRanks 8 nNodes 2 localRanks 2 localRank 0 MNNVL 0
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Channel 00/02 : 0 1 2 5 4 7 6 3
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Channel 01/02 : 0 1 2 5 4 7 6 3
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Trees [0] 1/2/-1->0->-1 [1] 1/-1/-1->0->2
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO P2P Chunksize set to 131072
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO P2P Chunksize set to 131072
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Check P2P Type intraNodeP2pSupport 1 directMode 0
+10.10.60.7: node-7:88330:89389 [1] NCCL INFO [Proxy Service] Device 1 CPU core 13
+10.10.60.7: node-7:88330:89390 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 14
+10.10.60.7: node-7:88327:89391 [4] NCCL INFO [Proxy Service] Device 4 CPU core 104
+10.10.60.7: node-7:88327:89393 [4] NCCL INFO [Proxy Service UDS] Device 4 CPU core 105
+10.10.60.6: node-6:2508428:2509246 [0] NCCL INFO [Proxy Service] Device 0 CPU core 3
+10.10.60.7: node-7:88328:89392 [5] NCCL INFO [Proxy Service] Device 5 CPU core 35
+10.10.60.7: node-7:88328:89394 [5] NCCL INFO [Proxy Service UDS] Device 5 CPU core 100
+10.10.60.6: node-6:2508429:2509245 [1] NCCL INFO [Proxy Service] Device 1 CPU core 20
+10.10.60.6: node-6:2508429:2509247 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 85
+10.10.60.6: node-6:2508428:2509248 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 68
+10.10.60.7: node-7:88325:89395 [2] NCCL INFO [Proxy Service] Device 2 CPU core 1
+10.10.60.7: node-7:88326:89396 [3] NCCL INFO [Proxy Service] Device 3 CPU core 2
+10.10.60.7: node-7:88325:89397 [2] NCCL INFO [Proxy Service UDS] Device 2 CPU core 3
+10.10.60.7: node-7:88326:89398 [3] NCCL INFO [Proxy Service UDS] Device 3 CPU core 68
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO CC Off, workFifoBytes 1048576
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO ncclCommInitRankConfig comm 0x55a9e395b610 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId ad000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.7: node-7:88327:89378 [4] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 8 total 0.71 (kernels 0.12, alloc 0.03, bootstrap 0.47, allgathers 0.01, topo 0.08, graphs 0.00, connections 0.00, rest 0.00)
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO ncclCommInitRankConfig comm 0x5576d1416180 rank 6 nranks 8 cudaDev 0 nvmlDev 0 busId 3d000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.7: node-7:88329:89380 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 6 nranks 8 total 0.71 (kernels 0.12, alloc 0.04, bootstrap 0.46, allgathers 0.01, topo 0.08, graphs 0.00, connections 0.00, rest 0.00)
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO ncclCommInitRankConfig comm 0x55b147c53dd0 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId b1000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.7: node-7:88328:89375 [5] NCCL INFO Init timings - ncclCommInitRankConfig: rank 5 nranks 8 total 0.71 (kernels 0.13, alloc 0.04, bootstrap 0.46, allgathers 0.01, topo 0.08, graphs 0.00, connections 0.00, rest 0.00)
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO ncclCommInitRankConfig comm 0x563db90981c0 rank 7 nranks 8 cudaDev 1 nvmlDev 1 busId 42000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.7: node-7:88330:89376 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 8 total 0.71 (kernels 0.12, alloc 0.04, bootstrap 0.46, allgathers 0.01, topo 0.08, graphs 0.00, connections 0.00, rest 0.00)
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO ncclCommInitRankConfig comm 0x557eb82796d0 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 67000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO ncclCommInitRankConfig comm 0x5568faf76eb0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 61000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.7: node-7:88325:89377 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 8 total 0.71 (kernels 0.12, alloc 0.04, bootstrap 0.46, allgathers 0.01, topo 0.08, graphs 0.00, connections 0.01, rest 0.00)
+10.10.60.7: node-7:88326:89379 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 8 total 0.71 (kernels 0.12, alloc 0.04, bootstrap 0.46, allgathers 0.01, topo 0.08, graphs 0.00, connections 0.01, rest 0.00)
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO ncclCommInitRankConfig comm 0x55fb5c0c8ff0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 42000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO ncclCommInitRankConfig comm 0x5593378ba880 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3d000 commId 0xba299e0b1aa401fd - Init COMPLETE
+10.10.60.6: node-6:2508429:2509164 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 8 total 0.72 (kernels 0.13, alloc 0.01, bootstrap 0.49, allgathers 0.05, topo 0.03, graphs 0.00, connections 0.00, rest 0.01)
+10.10.60.6: node-6:2508428:2509163 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 8 total 0.73 (kernels 0.63, alloc 0.01, bootstrap 0.00, allgathers 0.05, topo 0.03, graphs 0.00, connections 0.01, rest 0.00)
+10.10.60.6: node-6:2508428:2509249 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+10.10.60.6: node-6:2508428:2509249 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+10.10.60.6: node-6:2508429:2509250 [1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+10.10.60.6: node-6:2508429:2509250 [1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+10.10.60.7: node-7:88327:89401 [4] NCCL INFO Channel 00/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+10.10.60.7: node-7:88325:89402 [2] NCCL INFO Channel 00/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+10.10.60.7: node-7:88329:89403 [0] NCCL INFO Channel 00/0 : 6[0] -> 7[1] via P2P/CUMEM/read
+10.10.60.7: node-7:88327:89401 [4] NCCL INFO Channel 01/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+10.10.60.7: node-7:88325:89402 [2] NCCL INFO Channel 01/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+10.10.60.7: node-7:88329:89403 [0] NCCL INFO Channel 01/0 : 6[0] -> 7[1] via P2P/CUMEM/read
+10.10.60.7: node-7:88328:89399 [5] NCCL INFO Channel 00/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+10.10.60.7: node-7:88327:89401 [4] NCCL INFO Channel 00/0 : 4[4] -> 7[1] via P2P/CUMEM/read
+10.10.60.7: node-7:88326:89404 [3] NCCL INFO Channel 00/0 : 3[3] -> 6[0] via P2P/CUMEM/read
+10.10.60.7: node-7:88327:89401 [4] NCCL INFO Channel 01/0 : 4[4] -> 7[1] via P2P/CUMEM/read
+10.10.60.7: node-7:88328:89399 [5] NCCL INFO Channel 01/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+10.10.60.7: node-7:88326:89404 [3] NCCL INFO Channel 01/0 : 3[3] -> 6[0] via P2P/CUMEM/read
+10.10.60.7: node-7:88329:89403 [0] NCCL INFO Channel 00/0 : 6[0] -> 3[3] via P2P/CUMEM/read
+10.10.60.7: node-7:88330:89400 [1] NCCL INFO Channel 00/0 : 7[1] -> 4[4] via P2P/CUMEM/read
+10.10.60.7: node-7:88329:89403 [0] NCCL INFO Channel 01/0 : 6[0] -> 3[3] via P2P/CUMEM/read
+10.10.60.7: node-7:88330:89400 [1] NCCL INFO Channel 01/0 : 7[1] -> 4[4] via P2P/CUMEM/read
+10.10.60.7: node-7:88326:89404 [3] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+10.10.60.7: node-7:88330:89400 [1] NCCL INFO Channel 00/0 : 7[1] -> 6[0] via P2P/CUMEM/read
+10.10.60.7: node-7:88326:89404 [3] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+10.10.60.7: node-7:88330:89400 [1] NCCL INFO Channel 01/0 : 7[1] -> 6[0] via P2P/CUMEM/read
+10.10.60.6: node-6:2508428:2509251 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 69
+10.10.60.6: node-6:2508428:2509249 [0] NCCL INFO Channel 00/0 : 0[0] -> 2[2] [send] via NET/Socket/0
+10.10.60.6: node-6:2508428:2509249 [0] NCCL INFO Channel 01/0 : 0[0] -> 2[2] [send] via NET/Socket/0
+10.10.60.7: node-7:88327:89401 [4] NCCL INFO Connected all trees
+10.10.60.7: node-7:88328:89399 [5] NCCL INFO Connected all trees
+10.10.60.7: node-7:88325:89405 [2] NCCL INFO [Proxy Progress] Device 2 CPU core 5
+10.10.60.7: node-7:88325:89402 [2] NCCL INFO Channel 00/0 : 0[0] -> 2[2] [receive] via NET/Socket/0
+10.10.60.7: node-7:88325:89402 [2] NCCL INFO Channel 01/0 : 0[0] -> 2[2] [receive] via NET/Socket/0
+10.10.60.7: node-7:88325:89402 [2] NCCL INFO Channel 00/0 : 2[2] -> 0[0] [send] via NET/Socket/0
+10.10.60.7: node-7:88325:89402 [2] NCCL INFO Channel 01/0 : 2[2] -> 0[0] [send] via NET/Socket/0
+10.10.60.6: node-6:2508428:2509249 [0] NCCL INFO Channel 00/0 : 2[2] -> 0[0] [receive] via NET/Socket/0
+10.10.60.6: node-6:2508428:2509249 [0] NCCL INFO Channel 01/0 : 2[2] -> 0[0] [receive] via NET/Socket/0
+10.10.60.7: node-7:88329:89403 [0] NCCL INFO Connected all trees
+10.10.60.7: node-7:88330:89400 [1] NCCL INFO Connected all trees
+10.10.60.7: node-7:88325:89402 [2] NCCL INFO Connected all trees
+10.10.60.7: node-7:88326:89404 [3] NCCL INFO Connected all trees
+10.10.60.6: node-6:2508428:2509249 [0] NCCL INFO Connected all trees
+10.10.60.6: node-6:2508429:2509250 [1] NCCL INFO Connected all trees
+10.10.60.6: SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+10.10.60.6: Using topology: {ProcessCoord(pipe=0, data=0): 0, ProcessCoord(pipe=0, data=1): 1, ProcessCoord(pipe=0, data=2): 2, ProcessCoord(pipe=0, data=3): 3, ProcessCoord(pipe=1, data=0): 4, ProcessCoord(pipe=1, data=1): 5, ProcessCoord(pipe=1, data=2): 6, ProcessCoord(pipe=1, data=3): 7}
+10.10.60.6: stage=0 layers=8
+10.10.60.6:      0: FeatureComputationStage
+10.10.60.6:      1: InitialLayer
+10.10.60.6:      2: VaceTransformerLayer
+10.10.60.6:      3: VaceTransformerLayer
+10.10.60.6:      4: VaceTransformerLayer
+10.10.60.6:      5: VaceTransformerLayer
+10.10.60.6:      6: VaceTransformerLayer
+10.10.60.6:      7: VaceTransformerLayer
+10.10.60.6: stage=1 layers=43
+10.10.60.6:      8: VaceTransformerLayer
+10.10.60.6:      9: VaceTransformerLayer
+10.10.60.6:     10: TransformerLayer
+10.10.60.6:     11: TransformerLayer
+10.10.60.6:     12: TransformerLayer
+10.10.60.6:     13: TransformerLayer
+10.10.60.6:     14: TransformerLayer
+10.10.60.6:     15: TransformerLayer
+10.10.60.6:     16: TransformerLayer
+10.10.60.6:     17: TransformerLayer
+10.10.60.6:     18: TransformerLayer
+10.10.60.6:     19: TransformerLayer
+10.10.60.6:     20: TransformerLayer
+10.10.60.6:     21: TransformerLayer
+10.10.60.6:     22: TransformerLayer
+10.10.60.6:     23: TransformerLayer
+10.10.60.6:     24: TransformerLayer
+10.10.60.6:     25: TransformerLayer
+10.10.60.6:     26: TransformerLayer
+10.10.60.6:     27: TransformerLayer
+10.10.60.6:     28: TransformerLayer
+10.10.60.6:     29: TransformerLayer
+10.10.60.6:     30: TransformerLayer
+10.10.60.6:     31: TransformerLayer
+10.10.60.6:     32: TransformerLayer
+10.10.60.6:     33: TransformerLayer
+10.10.60.6:     34: TransformerLayer
+10.10.60.6:     35: TransformerLayer
+10.10.60.6:     36: TransformerLayer
+10.10.60.6:     37: TransformerLayer
+10.10.60.6:     38: TransformerLayer
+10.10.60.6:     39: TransformerLayer
+10.10.60.6:     40: TransformerLayer
+10.10.60.6:     41: TransformerLayer
+10.10.60.6:     42: TransformerLayer
+10.10.60.6:     43: TransformerLayer
+10.10.60.6:     44: TransformerLayer
+10.10.60.6:     45: TransformerLayer
+10.10.60.6:     46: TransformerLayer
+10.10.60.6:     47: TransformerLayer
+10.10.60.6:     48: TransformerLayer
+10.10.60.6:     49: TransformerLayer
+10.10.60.6:     50: FinalLayer
+10.10.60.6:   loss: loss_fn
+10.10.60.6: 1 num of parameters to train 178
+10.10.60.6: 0 num of parameters to train 178
+10.10.60.6: [2025-07-28 10:36:30,108] [INFO] [logging.py:96:log_dist] [Rank 0] DeepSpeed info: version=0.14.4, git-hash=unknown, git-branch=unknown
+10.10.60.6: node-6:2508428:2508428 [0] NCCL INFO Comm config Blocking set to 1
+10.10.60.6: node-6:2508429:2508429 [1] NCCL INFO Comm config Blocking set to 1
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Using network Socket
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO Using network Socket
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO ncclCommInitRankConfig comm 0x5593416718d0 rank 0 nranks 4 cudaDev 0 nvmlDev 0 busId 3d000 commId 0x3f53ec30716c2b0d - Init START
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO ncclCommInitRankConfig comm 0x55fb65c5d220 rank 1 nranks 4 cudaDev 1 nvmlDev 1 busId 42000 commId 0x3f53ec30716c2b0d - Init START
+10.10.60.7: 3 num of parameters to train 178
+10.10.60.7: node-7:88326:88326 [3] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO Using network Socket
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO ncclCommInitRankConfig comm 0x557eb94f0e50 rank 3 nranks 4 cudaDev 3 nvmlDev 3 busId 67000 commId 0x3f53ec30716c2b0d - Init START
+10.10.60.7: 2 num of parameters to train 178
+10.10.60.7: node-7:88325:88325 [2] NCCL INFO Comm config Blocking set to 1
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO Using network Socket
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO ncclCommInitRankConfig comm 0x556904560720 rank 2 nranks 4 cudaDev 2 nvmlDev 2 busId 61000 commId 0x3f53ec30716c2b0d - Init START
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO Bootstrap timings total 0.316516 (create 0.000025, send 0.000168, recv 0.000220, ring 0.000330, delay 0.000000)
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO Bootstrap timings total 0.000927 (create 0.000026, send 0.000170, recv 0.000245, ring 0.000168, delay 0.000000)
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Bootstrap timings total 1.023186 (create 0.000019, send 0.000102, recv 0.000140, ring 0.315870, delay 0.000000)
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO Bootstrap timings total 1.023096 (create 0.000019, send 0.000088, recv 1.022623, ring 0.000081, delay 0.000000)
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Setting affinity for GPU 0 to ffffffff,00000000,ffffffff
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO Setting affinity for GPU 1 to ffffffff,00000000,ffffffff
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO Setting affinity for GPU 3 to ffffffff,00000000,ffffffff
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO Setting affinity for GPU 2 to ffffffff,00000000,ffffffff
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO comm 0x55fb65c5d220 rank 1 nRanks 4 nNodes 2 localRanks 2 localRank 1 MNNVL 0
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO P2P Chunksize set to 131072
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO comm 0x5593416718d0 rank 0 nRanks 4 nNodes 2 localRanks 2 localRank 0 MNNVL 0
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Channel 00/02 : 0 1 2 3
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Channel 01/02 : 0 1 2 3
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Trees [0] 1/2/-1->0->-1 [1] 1/-1/-1->0->2
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO P2P Chunksize set to 131072
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Check P2P Type intraNodeP2pSupport 1 directMode 0
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO comm 0x557eb94f0e50 rank 3 nRanks 4 nNodes 2 localRanks 2 localRank 1 MNNVL 0
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO comm 0x556904560720 rank 2 nRanks 4 nNodes 2 localRanks 2 localRank 0 MNNVL 0
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO Trees [0] 3/-1/-1->2->0 [1] 3/0/-1->2->-1
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO P2P Chunksize set to 131072
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO Trees [0] -1/-1/-1->3->2 [1] -1/-1/-1->3->2
+10.10.60.6: node-6:2508428:2509315 [0] NCCL INFO [Proxy Service] Device 0 CPU core 6
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO P2P Chunksize set to 131072
+10.10.60.6: node-6:2508428:2509316 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 8
+10.10.60.7: node-7:88326:89595 [3] NCCL INFO [Proxy Service UDS] Device 3 CPU core 4
+10.10.60.7: node-7:88325:89594 [2] NCCL INFO [Proxy Service] Device 2 CPU core 26
+10.10.60.7: node-7:88325:89596 [2] NCCL INFO [Proxy Service UDS] Device 2 CPU core 27
+10.10.60.7: node-7:88326:89593 [3] NCCL INFO [Proxy Service] Device 3 CPU core 3
+10.10.60.6: node-6:2508429:2509318 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 31
+10.10.60.6: node-6:2508429:2509317 [1] NCCL INFO [Proxy Service] Device 1 CPU core 94
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO CC Off, workFifoBytes 1048576
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO ncclCommInitRankConfig comm 0x556904560720 rank 2 nranks 4 cudaDev 2 nvmlDev 2 busId 61000 commId 0x3f53ec30716c2b0d - Init COMPLETE
+10.10.60.7: node-7:88325:89592 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 4 total 0.03 (kernels 0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 0.03, graphs 0.00, connections 0.00, rest 0.00)
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO ncclCommInitRankConfig comm 0x557eb94f0e50 rank 3 nranks 4 cudaDev 3 nvmlDev 3 busId 67000 commId 0x3f53ec30716c2b0d - Init COMPLETE
+10.10.60.7: node-7:88326:89591 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 4 total 0.35 (kernels 0.00, alloc 0.00, bootstrap 0.32, allgathers 0.00, topo 0.03, graphs 0.00, connections 0.00, rest 0.00)
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO ncclCommInitRankConfig comm 0x55fb65c5d220 rank 1 nranks 4 cudaDev 1 nvmlDev 1 busId 42000 commId 0x3f53ec30716c2b0d - Init COMPLETE
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO ncclCommInitRankConfig comm 0x5593416718d0 rank 0 nranks 4 cudaDev 0 nvmlDev 0 busId 3d000 commId 0x3f53ec30716c2b0d - Init COMPLETE
+10.10.60.6: node-6:2508429:2509303 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 4 total 1.06 (kernels 0.00, alloc 0.00, bootstrap 1.02, allgathers 0.00, topo 0.03, graphs 0.00, connections 0.00, rest 0.00)
+10.10.60.6: node-6:2508428:2509302 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 4 total 1.06 (kernels 0.00, alloc 0.00, bootstrap 1.02, allgathers 0.00, topo 0.03, graphs 0.00, connections 0.01, rest 0.00)
+10.10.60.7: node-7:88325:89599 [2] NCCL INFO [Proxy Progress] Device 2 CPU core 92
+10.10.60.7: node-7:88325:89597 [2] NCCL INFO Channel 00/0 : 1[1] -> 2[2] [receive] via NET/Socket/0
+10.10.60.7: node-7:88325:89597 [2] NCCL INFO Channel 01/0 : 1[1] -> 2[2] [receive] via NET/Socket/0
+10.10.60.7: node-7:88325:89597 [2] NCCL INFO Channel 00/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+10.10.60.7: node-7:88325:89597 [2] NCCL INFO Channel 01/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+10.10.60.7: node-7:88326:89600 [3] NCCL INFO [Proxy Progress] Device 3 CPU core 5
+10.10.60.7: node-7:88326:89598 [3] NCCL INFO Channel 00/0 : 3[3] -> 0[0] [send] via NET/Socket/0
+10.10.60.7: node-7:88326:89598 [3] NCCL INFO Channel 01/0 : 3[3] -> 0[0] [send] via NET/Socket/0
+10.10.60.6: node-6:2508428:2509321 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 13
+10.10.60.6: node-6:2508428:2509319 [0] NCCL INFO Channel 00/0 : 3[3] -> 0[0] [receive] via NET/Socket/0
+10.10.60.6: node-6:2508428:2509319 [0] NCCL INFO Channel 01/0 : 3[3] -> 0[0] [receive] via NET/Socket/0
+10.10.60.6: node-6:2508428:2509319 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+10.10.60.6: node-6:2508428:2509319 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+10.10.60.6: node-6:2508429:2509322 [1] NCCL INFO [Proxy Progress] Device 1 CPU core 83
+10.10.60.6: node-6:2508429:2509320 [1] NCCL INFO Channel 00/0 : 1[1] -> 2[2] [send] via NET/Socket/0
+10.10.60.6: node-6:2508429:2509320 [1] NCCL INFO Channel 01/0 : 1[1] -> 2[2] [send] via NET/Socket/0
+10.10.60.7: node-7:88326:89598 [3] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+10.10.60.7: node-7:88325:89597 [2] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+10.10.60.6: node-6:2508429:2509320 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+10.10.60.6: node-6:2508428:2509319 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+10.10.60.6: [2025-07-28 10:36:31,232] [INFO] [logging.py:96:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+10.10.60.6: Using /home/node-user/.cache/torch_extensions/py310_cu126 as PyTorch extensions root...
+10.10.60.7: Using /home/node-user/.cache/torch_extensions/py310_cu126 as PyTorch extensions root...
+10.10.60.7: Using /home/node-user/.cache/torch_extensions/py310_cu126 as PyTorch extensions root...
+10.10.60.6: Using /home/node-user/.cache/torch_extensions/py310_cu126 as PyTorch extensions root...
+10.10.60.6: Detected CUDA files, patching ldflags
+10.10.60.6: Emitting ninja build file /home/node-user/.cache/torch_extensions/py310_cu126/fused_adam/build.ninja...
+10.10.60.6: /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py:2356: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+10.10.60.6: If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+10.10.60.6:   warnings.warn(
+10.10.60.6: Building extension module fused_adam...
+10.10.60.6: Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+10.10.60.7: [rank3]: Traceback (most recent call last):
+10.10.60.7: [rank3]:   File "/GPFS/xy/code/_train/diffusion-pipe/train_overfit.py", line 686, in <module>
+10.10.60.7: [rank3]:     model_engine, optimizer, _, _ = deepspeed.initialize(
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/__init__.py", line 196, in initialize
+10.10.60.7: [rank3]:     engine = PipelineEngine(args=args,
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/pipe/engine.py", line 69, in __init__
+10.10.60.7: [rank3]:     super().__init__(*super_args, **super_kwargs)
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 306, in __init__
+10.10.60.7: [rank3]:     self._configure_optimizer(optimizer, model_parameters)
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 1223, in _configure_optimizer
+10.10.60.7: [rank3]:     basic_optimizer = self._configure_basic_optimizer(model_parameters)
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 1300, in _configure_basic_optimizer
+10.10.60.7: [rank3]:     optimizer = FusedAdam(
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/adam/fused_adam.py", line 94, in __init__
+10.10.60.7: [rank3]:     fused_adam_cuda = FusedAdamBuilder().load()
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/op_builder/builder.py", line 508, in load
+10.10.60.7: [rank3]:     return self.jit_load(verbose)
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/op_builder/builder.py", line 555, in jit_load
+10.10.60.7: [rank3]:     op_module = load(name=self.name,
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1623, in load
+10.10.60.7: [rank3]:     return _jit_compile(
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2076, in _jit_compile
+10.10.60.7: [rank3]:     _write_ninja_file_and_build_library(
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2180, in _write_ninja_file_and_build_library
+10.10.60.7: [rank3]:     verify_ninja_availability()
+10.10.60.7: [rank3]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2241, in verify_ninja_availability
+10.10.60.7: [rank3]:     raise RuntimeError("Ninja is required to load C++ extensions")
+10.10.60.7: [rank3]: RuntimeError: Ninja is required to load C++ extensions
+10.10.60.6: [1/2] /usr/bin/nvcc --generate-dependencies-with-compile --dependency-output multi_tensor_adam.cuda.o.d -DTORCH_EXTENSION_NAME=fused_adam -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1016\" -I/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/csrc/includes -I/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/csrc/adam -isystem /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/include -isystem /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/node-user/anaconda3/envs/deepspeed/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -O3 -DVERSION_GE_1_1 -DVERSION_GE_1_3 -DVERSION_GE_1_5 -lineinfo --use_fast_math -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_80,code=compute_80 -DBF16_AVAILABLE -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -std=c++17 -c /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/csrc/adam/multi_tensor_adam.cu -o multi_tensor_adam.cuda.o 
+10.10.60.6: FAILED: multi_tensor_adam.cuda.o 
+10.10.60.6: /usr/bin/nvcc --generate-dependencies-with-compile --dependency-output multi_tensor_adam.cuda.o.d -DTORCH_EXTENSION_NAME=fused_adam -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1016\" -I/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/csrc/includes -I/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/csrc/adam -isystem /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/include -isystem /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/node-user/anaconda3/envs/deepspeed/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -O3 -DVERSION_GE_1_1 -DVERSION_GE_1_3 -DVERSION_GE_1_5 -lineinfo --use_fast_math -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_80,code=compute_80 -DBF16_AVAILABLE -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -std=c++17 -c /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/csrc/adam/multi_tensor_adam.cu -o multi_tensor_adam.cuda.o 
+10.10.60.6: <command-line>: fatal error: cuda_runtime.h: No such file or directory
+10.10.60.6: compilation terminated.
+10.10.60.6: ninja: build stopped: subcommand failed.
+10.10.60.6: [rank0]: Traceback (most recent call last):
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2506, in _run_ninja_build
+10.10.60.6: [rank0]:     subprocess.run(
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/subprocess.py", line 524, in run
+10.10.60.6: [rank0]:     raise CalledProcessError(retcode, process.args,
+10.10.60.6: [rank0]: subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 1.
+10.10.60.6: 
+10.10.60.6: [rank0]: The above exception was the direct cause of the following exception:
+10.10.60.6: 
+10.10.60.6: [rank0]: Traceback (most recent call last):
+10.10.60.6: [rank0]:   File "/GPFS/xy/code/_train/diffusion-pipe/train_overfit.py", line 686, in <module>
+10.10.60.6: [rank0]:     model_engine, optimizer, _, _ = deepspeed.initialize(
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/__init__.py", line 196, in initialize
+10.10.60.6: [rank0]:     engine = PipelineEngine(args=args,
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/pipe/engine.py", line 69, in __init__
+10.10.60.6: [rank0]:     super().__init__(*super_args, **super_kwargs)
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 306, in __init__
+10.10.60.6: [rank0]:     self._configure_optimizer(optimizer, model_parameters)
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 1223, in _configure_optimizer
+10.10.60.6: [rank0]:     basic_optimizer = self._configure_basic_optimizer(model_parameters)
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 1300, in _configure_basic_optimizer
+10.10.60.6: [rank0]:     optimizer = FusedAdam(
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/adam/fused_adam.py", line 94, in __init__
+10.10.60.6: [rank0]:     fused_adam_cuda = FusedAdamBuilder().load()
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/op_builder/builder.py", line 508, in load
+10.10.60.6: [rank0]:     return self.jit_load(verbose)
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/op_builder/builder.py", line 555, in jit_load
+10.10.60.6: [rank0]:     op_module = load(name=self.name,
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1623, in load
+10.10.60.6: [rank0]:     return _jit_compile(
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2076, in _jit_compile
+10.10.60.6: [rank0]:     _write_ninja_file_and_build_library(
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2222, in _write_ninja_file_and_build_library
+10.10.60.6: [rank0]:     _run_ninja_build(
+10.10.60.6: [rank0]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2522, in _run_ninja_build
+10.10.60.6: [rank0]:     raise RuntimeError(message) from e
+10.10.60.6: [rank0]: RuntimeError: Error building extension 'fused_adam'
+10.10.60.7: Loading extension module fused_adam...
+10.10.60.6: Loading extension module fused_adam...
+10.10.60.7: Time to load fused_adam op: 0.1013789176940918 seconds
+10.10.60.6: [rank1]: Traceback (most recent call last):
+10.10.60.6: [rank1]:   File "/GPFS/xy/code/_train/diffusion-pipe/train_overfit.py", line 686, in <module>
+10.10.60.6: [rank1]:     model_engine, optimizer, _, _ = deepspeed.initialize(
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/__init__.py", line 196, in initialize
+10.10.60.6: [rank1]:     engine = PipelineEngine(args=args,
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/pipe/engine.py", line 69, in __init__
+10.10.60.6: [rank1]:     super().__init__(*super_args, **super_kwargs)
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 306, in __init__
+10.10.60.6: [rank1]:     self._configure_optimizer(optimizer, model_parameters)
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 1223, in _configure_optimizer
+10.10.60.6: [rank1]:     basic_optimizer = self._configure_basic_optimizer(model_parameters)
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 1300, in _configure_basic_optimizer
+10.10.60.6: [rank1]:     optimizer = FusedAdam(
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/adam/fused_adam.py", line 94, in __init__
+10.10.60.6: [rank1]:     fused_adam_cuda = FusedAdamBuilder().load()
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/op_builder/builder.py", line 508, in load
+10.10.60.6: [rank1]:     return self.jit_load(verbose)
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/ops/op_builder/builder.py", line 555, in jit_load
+10.10.60.6: [rank1]:     op_module = load(name=self.name,
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1623, in load
+10.10.60.6: [rank1]:     return _jit_compile(
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2103, in _jit_compile
+10.10.60.6: [rank1]:     return _import_module_from_library(name, build_directory, is_python_module)
+10.10.60.6: [rank1]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2542, in _import_module_from_library
+10.10.60.6: [rank1]:     module = importlib.util.module_from_spec(spec)
+10.10.60.6: [rank1]:   File "<frozen importlib._bootstrap>", line 571, in module_from_spec
+10.10.60.6: [rank1]:   File "<frozen importlib._bootstrap_external>", line 1176, in create_module
+10.10.60.6: [rank1]:   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+10.10.60.6: [rank1]: ImportError: /home/node-user/.cache/torch_extensions/py310_cu126/fused_adam/fused_adam.so: cannot open shared object file: No such file or directory
+10.10.60.6: [rank0]:[W728 10:36:33.717958626 ProcessGroupNCCL.cpp:1479] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+10.10.60.6: node-6:2508428:2509356 [0] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508428:2509356 [0] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508428:2509356 [0] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.6: node-6:2508428:2509246 [0] NCCL INFO misc/socket.cc:881 -> 3
+10.10.60.6: node-6:2508428:2509356 [0] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508428:2509356 [0] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508428:2509356 [0] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.7: node-7:88326:89616 [3] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.7: node-7:88326:89396 [3] NCCL INFO misc/socket.cc:881 -> 3
+10.10.60.6: node-6:2508428:2509246 [0] NCCL INFO misc/socket.cc:881 -> 3
+10.10.60.6: node-6:2508429:2509358 [1] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508429:2509358 [1] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508429:2509358 [1] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.6: node-6:2508429:2509358 [1] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508429:2509358 [1] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508429:2509358 [1] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.6: node-6:2508429:2509245 [1] NCCL INFO misc/socket.cc:881 -> 3
+10.10.60.6: node-6:2508429:2509358 [1] NCCL INFO comm 0x55fb5c0c8ff0 rank 1 nranks 8 cudaDev 1 busId 42000 - Abort COMPLETE
+10.10.60.6: node-6:2508428:2509356 [0] NCCL INFO comm 0x5593378ba880 rank 0 nranks 8 cudaDev 0 busId 3d000 - Abort COMPLETE
+10.10.60.6: node-6:2508428:2509378 [0] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508428:2509378 [0] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508428:2509378 [0] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.6: node-6:2508428:2509315 [0] NCCL INFO misc/socket.cc:881 -> 3
+10.10.60.6: node-6:2508428:2509378 [0] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508428:2509378 [0] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508428:2509378 [0] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.6: [rank1]:[W728 10:36:35.316427146 ProcessGroupNCCL.cpp:1479] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+10.10.60.6: node-6:2508428:2509315 [0] NCCL INFO misc/socket.cc:881 -> 3
+10.10.60.6: node-6:2508429:2509382 [1] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508429:2509382 [1] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508429:2509382 [1] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.6: node-6:2508429:2509382 [1] NCCL INFO misc/socket.cc:64 -> 3
+10.10.60.6: node-6:2508429:2509382 [1] NCCL INFO misc/socket.cc:80 -> 3
+10.10.60.6: node-6:2508429:2509382 [1] NCCL INFO misc/socket.cc:829 -> 3
+10.10.60.6: node-6:2508429:2509317 [1] NCCL INFO misc/socket.cc:881 -> 3
+10.10.60.6: node-6:2508428:2509378 [0] NCCL INFO comm 0x5593416718d0 rank 0 nranks 4 cudaDev 0 busId 3d000 - Abort COMPLETE
+10.10.60.7: [rank6]:[W728 10:36:36.572752768 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=53, addr=[node-7]:40496, remote=[::ffff:10.10.60.6]:29509): failed to recv, got 0 bytes
+10.10.60.7: Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:678 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14f855d785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14f83f4d5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baaf40 (0x14f83f4d7f40 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5bab84a (0x14f83f4d884a in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x2a9 (0x14f83f4d22a9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14f800bd19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14f8e20a3bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14f8e2cc5ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14f8e2d57850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank6]:[W728 10:36:36.656812946 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 6] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: failed to recv, got 0 bytes
+10.10.60.6: node-6:2508429:2509382 [1] NCCL INFO comm 0x55fb65c5d220 rank 1 nranks 4 cudaDev 1 busId 42000 - Abort COMPLETE
+10.10.60.7: [rank7]:[W728 10:36:36.141375923 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[node-7]:40508, remote=[::ffff:10.10.60.6]:29509): failed to recv, got 0 bytes
+10.10.60.7: Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:678 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14d75c7785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14d745ad5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baaf40 (0x14d745ad7f40 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5bab84a (0x14d745ad884a in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x2a9 (0x14d745ad22a9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14d7071d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14d7e886cbf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14d7e948eac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14d7e9520850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank3]:[W728 10:36:36.141354834 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[node-7]:40500, remote=[::ffff:10.10.60.6]:29509): failed to recv, got 0 bytes
+10.10.60.7: Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:678 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14cda99785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14cd930d5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baaf40 (0x14cd930d7f40 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5bab84a (0x14cd930d884a in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x2a9 (0x14cd930d22a9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14cd547d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14ce35d32bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14ce36954ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14ce369e6850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank3]:[W728 10:36:36.226877610 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 3] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: failed to recv, got 0 bytes
+10.10.60.7: [rank2]:[W728 10:36:36.141392659 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[node-7]:40504, remote=[::ffff:10.10.60.6]:29509): failed to recv, got 0 bytes
+10.10.60.7: Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:678 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x1490ccb785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x1490b5ed5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baaf40 (0x1490b5ed7f40 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5bab84a (0x1490b5ed884a in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x2a9 (0x1490b5ed22a9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x1490775d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x149158c04bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x149159826ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x1491598b8850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank7]:[W728 10:36:36.226886811 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 7] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: failed to recv, got 0 bytes
+10.10.60.7: [rank5]:[W728 10:36:36.141422620 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[node-7]:40506, remote=[::ffff:10.10.60.6]:29509): failed to recv, got 0 bytes
+10.10.60.7: Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:678 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x1485aad785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x1485940d5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baaf40 (0x1485940d7f40 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5bab84a (0x1485940d884a in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x2a9 (0x1485940d22a9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x1485557d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x148636e4fbf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x148637a71ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x148637b03850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank2]:[W728 10:36:36.226973546 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: failed to recv, got 0 bytes
+10.10.60.7: [rank5]:[W728 10:36:36.226983100 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 5] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: failed to recv, got 0 bytes
+10.10.60.7: [rank4]:[W728 10:36:36.141464561 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[node-7]:40498, remote=[::ffff:10.10.60.6]:29509): failed to recv, got 0 bytes
+10.10.60.7: Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:678 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14e6893785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14e672ad5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baaf40 (0x14e672ad7f40 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5bab84a (0x14e672ad884a in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x2a9 (0x14e672ad22a9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14e6341d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14e715736bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14e716358ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14e7163ea850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank4]:[W728 10:36:36.227091068 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 4] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: failed to recv, got 0 bytes
+10.10.60.7: [rank6]:[W728 10:36:37.656945588 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=53, addr=[node-7]:40496, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14f855d785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14f83f4d5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x14f83f4d7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x14f83f4d8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x298 (0x14f83f4d2298 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14f800bd19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14f8e20a3bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14f8e2cc5ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14f8e2d57850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank6]:[W728 10:36:37.741469643 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 6] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+10.10.60.6: [2025-07-28 10:36:37,671] [INFO] [launch.py:319:sigkill_handler] Killing subprocess 2508428
+10.10.60.6: [2025-07-28 10:36:37,694] [INFO] [launch.py:319:sigkill_handler] Killing subprocess 2508429
+10.10.60.6: [2025-07-28 10:36:37,694] [ERROR] [launch.py:325:sigkill_handler] ['/home/node-user/anaconda3/envs/deepspeed/bin/python', '-u', 'train_overfit.py', '--local_rank=1', '--deepspeed', '--config', '/GPFS/xy/code/_train/diffusion-pipe/examples/vace.toml', '--regenerate_cache'] exits with return code = 1
+10.10.60.7: [rank2]:[W728 10:36:37.227111301 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[node-7]:40504, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x1490ccb785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x1490b5ed5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x1490b5ed7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x1490b5ed8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x298 (0x1490b5ed2298 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x1490775d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x149158c04bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x149159826ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x1491598b8850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank7]:[W728 10:36:37.227063927 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[node-7]:40508, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14d75c7785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14d745ad5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x14d745ad7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x14d745ad8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x298 (0x14d745ad2298 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14d7071d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14d7e886cbf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14d7e948eac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14d7e9520850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank2]:[W728 10:36:38.312291348 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+10.10.60.7: [rank5]:[W728 10:36:37.227096302 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[node-7]:40506, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x1485aad785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x1485940d5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x1485940d7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x1485940d8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x298 (0x1485940d2298 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x1485557d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x148636e4fbf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x148637a71ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x148637b03850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank7]:[W728 10:36:38.312327128 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 7] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+10.10.60.7: [rank5]:[W728 10:36:38.312338264 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 5] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+10.10.60.7: [rank3]:[W728 10:36:37.227010470 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[node-7]:40500, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14cda99785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14cd930d5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x14cd930d7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x14cd930d8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x298 (0x14cd930d2298 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14cd547d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14ce35d32bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14ce36954ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14ce369e6850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank3]:[W728 10:36:38.312402464 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 3] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+10.10.60.7: [rank4]:[W728 10:36:37.227251140 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[node-7]:40498, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14e6893785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14e672ad5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x14e672ad7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x14e672ad8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x298 (0x14e672ad2298 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14e6341d19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14e715736bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14e716358ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14e7163ea850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank4]:[W728 10:36:38.312478376 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 4] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+10.10.60.7: [2025-07-28 10:36:38,307] [INFO] [engine.py:141:__init__] is_pipe_partitioned= False is_grad_partitioned= False
+pdsh@node-7: 10.10.60.6: ssh exited with exit code 1
+10.10.60.7: [rank2]:[W728 10:36:38.573896532 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[node-7]:40504, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x1490ccb785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x1490b5ed5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x1490b5ed7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x1490b5ed8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x242 (0x1490b5ed5692 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::PrefixStore::set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x35 (0x1490b5e82865 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #6: c10d::PrefixStore::set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x35 (0x1490b5e82865 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #7: c10d::PrefixStore::set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x35 (0x1490b5e82865 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #8: c10d::PrefixStore::set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x35 (0x1490b5e82865 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #9: c10d::ProcessGroupNCCL::broadcastUniqueNCCLID(ncclUniqueId*, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int) + 0x2c8 (0x1490775c8fd8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #10: c10d::ProcessGroupNCCL::initNCCLComm(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, c10::Device&, c10d::OpType, int, bool) + 0x16bf (0x1490775d8f6f in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #11: <unknown function> + 0x11ecf83 (0x1490775ddf83 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #12: c10d::ProcessGroupNCCL::allreduce_impl(at::Tensor&, char const*, c10d::AllreduceOptions const&) + 0xee (0x1490775de77e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #13: c10d::ProcessGroupNCCL::allreduce(std::vector<at::Tensor, std::allocator<at::Tensor> >&, c10d::AllreduceOptions const&) + 0x726 (0x1490775deee6 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #14: <unknown function> + 0x5b448d3 (0x1490b5e718d3 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #15: <unknown function> + 0x5b54f5d (0x1490b5e81f5d in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #16: <unknown function> + 0x52125b0 (0x1490b553f5b0 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #17: <unknown function> + 0x5b600ef (0x1490b5e8d0ef in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #18: <unknown function> + 0x5b6f124 (0x1490b5e9c124 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #19: <unknown function> + 0xcaf18e (0x1490c4e0518e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_python.so)
+10.10.60.7: frame #20: <unknown function> + 0x3896be (0x1490c44df6be in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_python.so)
+10.10.60.7: frame #21: <unknown function> + 0x172df4 (0x5568b2f79df4 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #22: _PyObject_MakeTpCall + 0x15e (0x5568b2f40d1e in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #23: <unknown function> + 0xeb5a7 (0x5568b2ef25a7 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #24: <unknown function> + 0x10669e (0x5568b2f0d69e in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #25: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #26: _PyObject_Call + 0xf7 (0x5568b2f472f7 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #27: _PyEval_EvalFrameDefault + 0x2216 (0x5568b2fe1c16 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #28: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #29: <unknown function> + 0x105bbf (0x5568b2f0cbbf in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #30: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #31: _PyObject_Call + 0x1f6 (0x5568b2f473f6 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #32: _PyEval_EvalFrameDefault + 0x2216 (0x5568b2fe1c16 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #33: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #34: <unknown function> + 0x106c30 (0x5568b2f0dc30 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #35: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #36: _PyObject_Call + 0xf7 (0x5568b2f472f7 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #37: _PyEval_EvalFrameDefault + 0x2216 (0x5568b2fe1c16 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #38: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #39: <unknown function> + 0x105bbf (0x5568b2f0cbbf in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #40: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #41: _PyObject_FastCallDictTstate + 0x162 (0x5568b2f8ea92 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #42: <unknown function> + 0x191ea9 (0x5568b2f98ea9 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #43: <unknown function> + 0x153a21 (0x5568b2f5aa21 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #44: _PyObject_MakeTpCall + 0x1f8 (0x5568b2f40db8 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #45: _PyEval_EvalFrameDefault + 0x15b1 (0x5568b2fe0fb1 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #46: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #47: <unknown function> + 0x105bbf (0x5568b2f0cbbf in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #48: <unknown function> + 0x1871eb (0x5568b2f8e1eb in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #49: PyEval_EvalCode + 0x88 (0x5568b2f9f0e8 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #50: <unknown function> + 0x248f1b (0x5568b304ff1b in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #51: <unknown function> + 0x27e805 (0x5568b3085805 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #52: <unknown function> + 0x280bb0 (0x5568b3087bb0 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #53: _PyRun_SimpleFileObject + 0x1b8 (0x5568b3087d98 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #54: _PyRun_AnyFileObject + 0x44 (0x5568b3087ea4 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #55: Py_RunMain + 0x3ff (0x5568b308905f in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #56: Py_BytesMain + 0x39 (0x5568b30891e9 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: frame #57: <unknown function> + 0x29d90 (0x1491597bbd90 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #58: __libc_start_main + 0x80 (0x1491597bbe40 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #59: <unknown function> + 0x206e86 (0x5568b300de86 in /home/node-user/anaconda3/envs/deepspeed/bin/python)
+10.10.60.7: 
+10.10.60.7: [rank2]: Traceback (most recent call last):
+10.10.60.7: [rank2]:   File "/GPFS/xy/code/_train/diffusion-pipe/train_overfit.py", line 686, in <module>
+10.10.60.7: [rank2]:     model_engine, optimizer, _, _ = deepspeed.initialize(
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/__init__.py", line 196, in initialize
+10.10.60.7: [rank2]:     engine = PipelineEngine(args=args,
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/runtime/pipe/engine.py", line 155, in __init__
+10.10.60.7: [rank2]:     dist.all_reduce(params_tensor, group=self.grid.get_model_parallel_group())
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/comm/comm.py", line 117, in log_wrapper
+10.10.60.7: [rank2]:     return func(*args, **kwargs)
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/comm/comm.py", line 496, in all_reduce
+10.10.60.7: [rank2]:     return cdb.all_reduce(tensor, op, group, async_op)
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+10.10.60.7: [rank2]:     return fn(*args, **kwargs)
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/deepspeed/comm/torch.py", line 152, in all_reduce
+10.10.60.7: [rank2]:     return torch.distributed.all_reduce(tensor=tensor, op=op, group=group, async_op=async_op)
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+10.10.60.7: [rank2]:     return func(*args, **kwargs)
+10.10.60.7: [rank2]:   File "/home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py", line 2810, in all_reduce
+10.10.60.7: [rank2]:     work = group.allreduce([tensor], opts)
+10.10.60.7: [rank2]: torch.distributed.DistNetworkError: Broken pipe
+10.10.60.7: [rank6]:[W728 10:36:38.741614299 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=53, addr=[node-7]:40496, remote=[::ffff:10.10.60.6]:29509): Broken pipe
+10.10.60.7: Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+10.10.60.7: frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x14f855d785e8 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libc10.so)
+10.10.60.7: frame #1: <unknown function> + 0x5ba8bfe (0x14f83f4d5bfe in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #2: <unknown function> + 0x5baa458 (0x14f83f4d7458 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #3: <unknown function> + 0x5babc3e (0x14f83f4d8c3e in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x298 (0x14f83f4d2298 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+10.10.60.7: frame #5: c10d::ProcessGroupNCCL::heartbeatMonitor() + 0x379 (0x14f800bd19f9 in /home/node-user/anaconda3/envs/deepspeed/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+10.10.60.7: frame #6: <unknown function> + 0xdbbf4 (0x14f8e20a3bf4 in /home/node-user/anaconda3/envs/deepspeed/bin/../lib/libstdc++.so.6)
+10.10.60.7: frame #7: <unknown function> + 0x94ac3 (0x14f8e2cc5ac3 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: frame #8: <unknown function> + 0x126850 (0x14f8e2d57850 in /lib/x86_64-linux-gnu/libc.so.6)
+10.10.60.7: 
+10.10.60.7: [rank6]:[W728 10:36:38.826471954 ProcessGroupNCCL.cpp:1662] [PG ID 0 PG GUID 0(default_pg) Rank 6] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe

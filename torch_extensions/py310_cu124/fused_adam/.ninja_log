@@ -1,0 +1,3 @@
+# ninja log v5
+0	22534	1735542413608592540	fused_adam_frontend.o	fdd4cb451ec5da04
+0	18348	1735545876888533027	multi_tensor_adam.cuda.o	5d4580fd859ef341

@@ -11,7 +11,7 @@
             "program": "${file}",
             "console": "integratedTerminal",
             "env": {
-                "CUDA_VISIBLE_DEVICES": "0"
+                // "CUDA_VISIBLE_DEVICES": "0"
             },
         },
         {
@@ -20,7 +20,7 @@
             "request": "attach",
             "connect": {
                 "host": "127.0.0.1", // VS Code server 与脚本同机
-                "port": 5779
+                "port": 7779
             },
             "justMyCode": false
         }

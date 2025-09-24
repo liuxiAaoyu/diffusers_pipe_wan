@@ -1,12 +1,21 @@
+# Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+
 # import debugpy
 
-# debugpy.listen(("0.0.0.0", 5779))
+# debugpy.listen(("0.0.0.0", 7779))
 # print("Debugger attached, running…")
 # debugpy.wait_for_client()  # 连接前阻塞，可选
 
-
 import argparse
 import os
+
+
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
+#/home/node-user/.local/lib/python3.10/site-packages
+# export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:/usr/local/cuda/include/
+# export PATH=$PATH:/usr/local/cuda/bin:/usr/local/cuda/nvvm/bin
+# export C_INCLUDE_PATH=$C_INCLUDE_PATH:/usr/local/cuda/include/
+
 import wandb
 from datetime import datetime, timezone
 import shutil
@@ -22,6 +31,7 @@ import toml
 import deepspeed
 from deepspeed import comm as dist
 from deepspeed.runtime.pipe import module as ds_pipe_module
+from deepspeed.runtime.pipe.topology import PipeDataParallelTopology
 import torch
 from torch import nn
 from torch.utils.tensorboard import SummaryWriter
@@ -31,6 +41,7 @@ import numpy as np
 
 # Import both dataset utilities
 import utils.dataset
+import utils.dataset_xy_vace_inapinting
 import utils.dataset_jsonl
 from utils import common
 from utils.common import is_main_process, get_rank, DTYPE_MAP, empty_cuda_cache
@@ -62,7 +73,7 @@ parser.add_argument(
 )
 parser.add_argument('--cache_only', action='store_true', default=None, help='Cache model inputs then exit.')
 parser.add_argument('--i_know_what_i_am_doing', action='store_true', default=None, help="Skip certain checks and overrides. You may end up using settings that won't work.")
-parser.add_argument('--master_port', type=int, default=29501, help='Master port for distributed training')
+parser.add_argument('--master_port', type=int, default=29508, help='Master port for distributed training')
 parser.add_argument('--dump_dataset', type=Path, default=None, help='Decode cached latents and dump the dataset to this directory.')
 parser = deepspeed.add_config_arguments(parser)
 args = parser.parse_args()
@@ -169,6 +180,7 @@ def get_data_iterator_for_step(dataloader, engine, num_micro_batches=None):
     if not (engine.is_first_stage() or engine.is_last_stage()):
         return None
     dataloader_iter = iter(dataloader)
+    # print(dist.get_rank(),'num_micro_batches length', num_micro_batches)
     items = [next(dataloader_iter) for _ in range(num_micro_batches)]
     return iter(items)
 
@@ -179,6 +191,8 @@ def evaluate_single(model_engine, eval_dataloader, eval_gradient_accumulation_st
     count = 0
     while True:
         model_engine.reset_activation_shape()
+        print('eval_dataloader length ', len(eval_dataloader))
+        print('eval_gradient_accumulation_steps',eval_gradient_accumulation_steps)
         iterator = get_data_iterator_for_step(eval_dataloader, model_engine, num_micro_batches=eval_gradient_accumulation_steps)
         loss = model_engine.eval_batch(iterator, num_micro_batches=eval_gradient_accumulation_steps).item()
         eval_dataloader.sync_epoch()
@@ -195,29 +209,27 @@ def evaluate_single(model_engine, eval_dataloader, eval_gradient_accumulation_st
 
 def _evaluate(model_engine, eval_dataloaders, tb_writer, step, eval_gradient_accumulation_steps):
     pbar_total = 0
-    for eval_dataloader in eval_dataloaders.values():
-        pbar_total += len(eval_dataloader) * len(TIMESTEP_QUANTILES_FOR_EVAL) // eval_gradient_accumulation_steps
+    pbar_total += len(eval_dataloaders) * len(TIMESTEP_QUANTILES_FOR_EVAL) // eval_gradient_accumulation_steps
     if is_main_process():
         print('Running eval')
         pbar = tqdm(total=pbar_total)
     else:
         pbar = None
-
+    name='eval'
     start = time.time()
-    for name, eval_dataloader in eval_dataloaders.items():
-        losses = []
-        for quantile in TIMESTEP_QUANTILES_FOR_EVAL:
-            loss = evaluate_single(model_engine, eval_dataloader, eval_gradient_accumulation_steps, quantile, pbar=pbar)
-            losses.append(loss)
-            if is_main_process():
-                tb_writer.add_scalar(f'{name}/loss_quantile_{quantile:.2f}', loss, step)
-                if wandb_enable:
-                    wandb.log({f'{name}/loss_quantile_{quantile:.2f}': loss, 'step': step})
-        avg_loss = sum(losses) / len(losses)
+    losses = []
+    for quantile in TIMESTEP_QUANTILES_FOR_EVAL:
+        loss = evaluate_single(model_engine, eval_dataloaders, eval_gradient_accumulation_steps, quantile, pbar=pbar)
+        losses.append(loss)
         if is_main_process():
-            tb_writer.add_scalar(f'{name}/loss', avg_loss, step)
+            tb_writer.add_scalar(f'{name}/loss_quantile_{quantile:.2f}', loss, step)
             if wandb_enable:
-                wandb.log({f'{name}/loss': avg_loss, 'step': step})
+                wandb.log({f'{name}/loss_quantile_{quantile:.2f}': loss, 'step': step})
+    avg_loss = sum(losses) / len(losses)
+    if is_main_process():
+        tb_writer.add_scalar(f'{name}/loss', avg_loss, step)
+        if wandb_enable:
+            wandb.log({f'{name}/loss': avg_loss, 'step': step})
 
     duration = time.time() - start
     if is_main_process():
@@ -288,12 +300,24 @@ if __name__ == '__main__':
 
     # Initialize distributed environment before deepspeed
     world_size, rank, local_rank = distributed_init(args)
+    print('world_size %d, rank%d, local_rank%d'%(world_size, rank, local_rank))
 
+
+
+    local_rank = int(os.environ["LOCAL_RANK"])   # 
+    torch.cuda.set_device(local_rank)
+    # needed for broadcasting Queue in dataset.py
+    # torch.cuda.set_device(dist.get_rank())
+    
+    # # 2. 用 PyTorch 原生接口把 device_id 明确告诉 NCCL
+    # torch.distributed.init_process_group(
+    #     backend="nccl",
+    #     init_method="env://",      # DeepSpeed 已帮我们设好环境变量
+    #     device_id=torch.device(f"cuda:{local_rank}")
+    # )
+    
     # Now initialize deepspeed
     deepspeed.init_distributed()
-
-    # needed for broadcasting Queue in dataset.py
-    torch.cuda.set_device(dist.get_rank())
 
     resume_from_checkpoint = args.resume_from_checkpoint if args.resume_from_checkpoint is not None else config.get('resume_from_checkpoint', False)
     regenerate_cache = args.regenerate_cache if args.regenerate_cache is not None else config.get('regenerate_cache', False)
@@ -348,9 +372,11 @@ if __name__ == '__main__':
         from models import omnigen2
         model = omnigen2.OmniGen2Pipeline(config)
     elif model_type == 'magref':
-        from models import magref
-
-        model = magref.WanPipeline(config)
+        from models import xy_magref_vae_t5
+        model = xy_magref_vae_t5.WanPipeline(config)
+    elif model_type == 'vace':
+        from models import xy_vace_inpainting
+        model = xy_vace_inpainting.VACEWanPipeline(config)
     else:
         raise NotImplementedError(f'Model type {model_type} is not implemented')
 
@@ -363,107 +389,137 @@ if __name__ == '__main__':
     #     pil_image.save('test.jpg')
     # quit()
 
-    with open(config['dataset']) as f:
-        dataset_config = toml.load(f)
-
     # --- Dynamic dataset_util selection logic ---
-    use_jsonl_dataset = False
-    for directory_config in dataset_config.get('directory', []):
-        if 'metadata_file' in directory_config:
-            use_jsonl_dataset = True
-            break
-
-    if use_jsonl_dataset:
-        dataset_util = utils.dataset_jsonl
-        print("Using dataset_jsonl for data loading.")
-    else:
-        dataset_util = utils.dataset
-        print("Using default dataset for data loading.")
+    
+    dataset_util = utils.dataset_xy_vace_inapinting
+    print("Using default dataset for data loading.")
     # --- End dynamic dataset_util selection logic ---
 
     gradient_release = config['optimizer'].get('gradient_release', False)
     ds_config = {
-        'train_micro_batch_size_per_gpu': config.get('micro_batch_size_per_gpu', 1),
-        'gradient_accumulation_steps': config.get('gradient_accumulation_steps', 1),
+        # 'train_micro_batch_size_per_gpu': config.get('micro_batch_size_per_gpu', 2),
+        # 'gradient_accumulation_steps': config.get('gradient_accumulation_steps', 1),
         # Can't do gradient clipping with gradient release, since there are no grads at the end of the step anymore.
         'gradient_clipping': 0.0 if gradient_release else config.get('gradient_clipping', 1.0),
         'steps_per_print': config.get('steps_per_print', 1),
+        
+        
+        # "train_batch_size": 96,
+        "train_micro_batch_size_per_gpu": 1,
+        "gradient_accumulation_steps": 16,
+
+        # "fp16": { "enabled": True },
+
+        # "zero_optimization": {
+        #     "stage": 1                 #/* 只分片优化器状态，兼容 PP */
+        # },
+        # "zero_allow_untested_optimizer": True,
+
+        # "tensor_parallel": {
+        #     "enabled": True,
+        #     "tp_size": 2               #/* 2-GPU 张量并行 */
+        # },
+
+        "pipeline_parallel": {
+            "enabled": True,
+            "pp_size": 2,             #/* 2 阶段流水线 */
+            # "micro_batches": 8
+        },
+
+        # "optimizer": {
+        #     "type": "AdamW",
+        #     "params": { "lr": 1e-5, "betas": [0.9, 0.999], "eps": 1e-8 }
+        # },
+        # "scheduler":{
+        #     "type": "WarmupLR",
+        #     "params": {
+        #         "warmup_min_lr": 0,
+        #         "warmup_max_lr": 1e-5,
+        #         "warmup_num_steps": 100,
+        #     }
+        # },
+        
+
+        "activation_checkpointing": {
+            "partition_activations": True
+        }
     }
     caching_batch_size = config.get('caching_batch_size', 1)
-    dataset_manager = dataset_util.DatasetManager(model, regenerate_cache=regenerate_cache, caching_batch_size=caching_batch_size)
+    
+    
+    print('loading dataset json file')
+    # items = json.load(open('/GPFS/data/cache/prompt_laion_subject_1M.json','r'))
+    # items = json.load(open('/GPFS/data/cache/tmp_seg_MUSARGEN_60w_laion_1M_mj_18W_ptx_13w_dalle3_14w_ideogram_5w_subjeck_6w.json','r'))
+    # items = json.load(open('/GPFS/data/cache/tmp_MUSARGEN_anyinsert_subjects200kpair_mj_ptx_100w.json','r'))
+    items = json.load(open('/GPFS/data/cache/tmp_MUSARGEN_anyinsert_subjects200kpair_mj_ptx_100w.json','r'))
+    
+    # items = json.load(open('/GPFS/xy/code/_train/FLUX_Kontext/subjectX2I_MUSARGEN_type.json','r'))
+    # items = []
+    # for idx,i in enumerate(tmp_items):
+    #     if idx in [465587, 907855]:
+    #         print(i)
+    #         items.append(i)
+    # items = items*100
+    print(len(items))
+    bucket_size = {1: [512, 512], 
+            # 2: [1024, 256], 3: [1008, 256], 4: [992, 256], 5: [976, 256], 6: [960, 256], 
+            # 7: [960, 272], 8: [944, 272], 9: [928, 272], 10: [912, 272], 11: [896, 272], 
+            # 12: [896, 288], 13: [880, 288], 14: [864, 288], 15: [848, 288], 
+            16: [848, 304], 17: [832, 304], 18: [816, 304], 
+            19: [816, 320], 20: [800, 320], 21: [784, 320], 22: [768, 320], 23: [768, 336], 24: [752, 336], 25: [736, 336], 
+            26: [736, 352], 27: [720, 352], 28: [704, 352], 29: [704, 368], 30: [688, 368], 31: [672, 368], 32: [672, 384], 
+            33: [656, 384], 34: [640, 384], 35: [640, 400], 36: [624, 400], 37: [624, 416], 38: [608, 416], 39: [592, 416], 
+            40: [592, 432], 41: [576, 432], 42: [576, 448], 43: [560, 448], 44: [560, 464], 45: [544, 464], 46: [544, 480], 
+            47: [528, 480], 48: [528, 496], 49: [512, 496], 50: [496, 512], 51: [496, 528], 52: [480, 528], 53: [480, 544], 
+            54: [464, 544], 55: [464, 560], 56: [448, 560], 57: [448, 576], 58: [432, 576], 59: [432, 592], 60: [416, 592], 
+            61: [416, 608], 62: [416, 624], 63: [400, 624], 64: [400, 640], 65: [384, 640], 66: [384, 656], 67: [384, 672], 
+            68: [368, 672], 69: [368, 688], 70: [368, 704], 71: [352, 704], 72: [352, 720], 73: [352, 736], 74: [336, 736], 
+            75: [336, 752], 76: [336, 768], 77: [320, 768], 78: [320, 784], 79: [320, 800], 80: [320, 816], 81: [304, 816], 
+            82: [304, 832], 83: [304, 848], 
+            # 84: [288, 848], 85: [288, 864], 86: [288, 880], 87: [288, 896], 
+            # 88: [272, 896], 89: [272, 912], 90: [272, 928], 91: [272, 944], 92: [272, 960], 
+            # 93: [256, 960], 94: [256, 976], 95: [256, 992], 96: [256, 1008], 97: [256, 1024]
+        }
+    bucket_size = {1: [1024, 1024], 
+            # 2: [2048, 512], 3: [2032, 512], 4: [2016, 512], 5: [2000, 512], 6: [1984, 512], 
+            # 7: [1984, 528], 8: [1968, 528], 9: [1952, 528], 10: [1936, 528], 11: [1920, 528], 
+            # 12: [1920, 544], 13: [1904, 544], 14: [1888, 544], 15: [1872, 544], 16: [1872, 560], 17: [1856, 560], 18: [1840, 560], 19: [1824, 560], 20: [1808, 560], 
+            # 21: [1808, 576], 22: [1792, 576], 23: [1776, 576], 24: [1760, 576], 25: [1760, 592], 26: [1744, 592], 
+            27: [1728, 592], 28: [1712, 592], 
+            29: [1712, 608], 30: [1696, 608], 31: [1680, 608], 32: [1680, 624], 33: [1664, 624], 34: [1648, 624], 35: [1632, 624], 36: [1632, 640], 
+            37: [1616, 640], 38: [1600, 640], 39: [1584, 640], 40: [1584, 656], 41: [1568, 656], 42: [1552, 656], 43: [1552, 672], 44: [1536, 672], 
+            45: [1520, 672], 46: [1520, 688], 47: [1504, 688], 48: [1488, 688], 49: [1488, 704], 50: [1472, 704], 51: [1456, 704], 52: [1456, 720],
+            53: [1440, 720], 54: [1424, 720], 55: [1424, 736], 56: [1408, 736], 57: [1392, 736], 58: [1392, 752], 59: [1376, 752], 60: [1360, 752], 
+            61: [1360, 768], 62: [1344, 768], 63: [1328, 768], 64: [1328, 784], 65: [1312, 784], 66: [1296, 784], 67: [1296, 800], 68: [1280, 800], 
+            69: [1280, 816], 70: [1264, 816], 71: [1248, 816], 72: [1248, 832], 73: [1232, 832], 74: [1232, 848], 75: [1216, 848], 76: [1200, 848], 
+            77: [1200, 864], 78: [1184, 864], 79: [1184, 880], 80: [1168, 880], 81: [1168, 896], 82: [1152, 896], 83: [1136, 896], 84: [1136, 912], 
+            85: [1120, 912], 86: [1120, 928], 87: [1104, 928], 88: [1104, 944], 89: [1088, 944], 90: [1088, 960], 91: [1072, 960], 92: [1072, 976], 
+            93: [1056, 976], 94: [1056, 992], 95: [1040, 992], 96: [1040, 1008], 97: [1024, 1008], 98: [1008, 1024], 99: [1008, 1040], 100: [992, 1040], 
+            101: [992, 1056], 102: [976, 1056], 103: [976, 1072], 104: [960, 1072], 105: [960, 1088], 106: [944, 1088], 107: [944, 1104], 108: [928, 1104], 
+            109: [928, 1120], 110: [912, 1120], 111: [912, 1136], 112: [896, 1136], 113: [896, 1152], 114: [896, 1168], 115: [880, 1168], 116: [880, 1184], 
+            117: [864, 1184], 118: [864, 1200], 119: [848, 1200], 120: [848, 1216], 121: [848, 1232], 122: [832, 1232], 123: [832, 1248], 124: [816, 1248], 
+            125: [816, 1264], 126: [816, 1280], 127: [800, 1280], 128: [800, 1296], 129: [784, 1296], 130: [784, 1312], 131: [784, 1328], 132: [768, 1328], 
+            133: [768, 1344], 134: [768, 1360], 135: [752, 1360], 136: [752, 1376], 137: [752, 1392], 138: [736, 1392], 139: [736, 1408], 140: [736, 1424], 
+            141: [720, 1424], 142: [720, 1440], 143: [720, 1456], 144: [704, 1456], 145: [704, 1472], 146: [704, 1488], 147: [688, 1488], 148: [688, 1504], 
+            149: [688, 1520], 150: [672, 1520], 151: [672, 1536], 152: [672, 1552], 153: [656, 1552], 154: [656, 1568], 155: [656, 1584], 156: [640, 1584], 
+            157: [640, 1600], 158: [640, 1616], 159: [640, 1632], 160: [624, 1632], 161: [624, 1648], 162: [624, 1664], 163: [624, 1680], 164: [608, 1680], 
+            165: [608, 1696], 166: [608, 1712], 167: [592, 1712], 168: [592, 1728], 
+            169: [896, 768], 170:[768, 896]
+            # 169: [592, 1744], 170: [592, 1760], 171: [576, 1760], 172: [576, 1776], 
+            # 173: [576, 1792], 174: [576, 1808], 175: [560, 1808], 176: [560, 1824], 177: [560, 1840], 178: [560, 1856], 179: [560, 1872], 180: [544, 1872], 
+            # 181: [544, 1888], 182: [544, 1904], 183: [544, 1920], 184: [528, 1920], 185: [528, 1936], 186: [528, 1952], 187: [528, 1968], 188: [528, 1984], 
+            # 189: [512, 1984], 190: [512, 2000], 191: [512, 2016], 192: [512, 2032], 193: [512, 2048]
+        }
+    # bucket_size = {1:[512,448]}
+    bucket_ratio = {k: v[1]/v[0] for k,v in bucket_size.items()}
+    
+    train_data = dataset_util.AspectRatioMyDataset(items_data=items, aspect_ratio=bucket_size, reslution=1024)
+    
+    eval_dataset_util = utils.dataset_xy_vace_inapinting
+    tmp=[items[-1]]*10
+    eval_data = dataset_util.AspectRatioMyDataset(items_data=tmp, aspect_ratio=bucket_size, reslution=1024)
 
-    train_data = dataset_util.Dataset(dataset_config, model, skip_dataset_validation=args.i_know_what_i_am_doing)
-    dataset_manager.register(train_data)
 
-    eval_data_map = {}
-    for i, eval_dataset in enumerate(config['eval_datasets']):
-        if type(eval_dataset) == str:
-            name = f'eval{i}'
-            config_path = eval_dataset
-        else:
-            name = eval_dataset['name']
-            config_path = eval_dataset['config']
-        with open(config_path) as f:
-            eval_dataset_config = toml.load(f)
-        
-        # --- Dynamic dataset_util selection for eval datasets ---
-        eval_use_jsonl_dataset = False
-        for eval_directory_config in eval_dataset_config.get('directory', []):
-            if 'metadata_file' in eval_directory_config:
-                eval_use_jsonl_dataset = True
-                break
-        
-        if eval_use_jsonl_dataset:
-            eval_dataset_util = utils.dataset_jsonl
-            print(f"Using dataset_jsonl for eval dataset {name}.")
-        else:
-            eval_dataset_util = utils.dataset
-            print(f"Using default dataset for eval dataset {name}.")
-        # --- End dynamic dataset_util selection for eval datasets ---
-
-        eval_data_map[name] = eval_dataset_util.Dataset(eval_dataset_config, model, skip_dataset_validation=args.i_know_what_i_am_doing)
-        dataset_manager.register(eval_data_map[name])
-
-    # For testing
-
-    # import imageio
-    # from pathlib import Path
-    # import torch.nn.functional as F
-    # dataset_manager.cache(unload_models=False)
-    # output_dir = Path('/home/anon/tmp')
-    # train_data.post_init(
-    #     0,
-    #     1,
-    #     1,
-    #     1,
-    # )
-    # vae = model.vae
-    # vae.model.to('cuda')
-    # count = 1
-    # for item in train_data:
-    #     latents = item['latents'].to('cuda')
-    #     h, w = latents.shape[-2:]
-    #     mask = item['mask'].to('cuda')
-    #     caption = item['caption'][0]
-    #     mask = mask.unsqueeze(1)  # make mask (bs, 1, img_h, img_w)
-    #     mask = F.interpolate(mask, size=(h, w), mode='nearest-exact')  # resize to latent spatial dimension
-    #     mask = mask.unsqueeze(2)  # make mask same number of dims as target
-    #     latents = latents * mask.to(latents.device)
-    #     video = vae.model.decode(latents, vae.scale).float().clamp_(-1, 1).squeeze(0)
-    #     video = torch.permute(video, (1, 2, 3, 0))
-    #     video = (video + 1) / 2
-    #     video = (video * 255).type(torch.uint8).cpu()
-    #     imageio.v3.imwrite(output_dir / f'{count}.mp4', video, fps=16)
-    #     with open(output_dir / f'{count}.txt', 'w') as f:
-    #         f.write(caption)
-    #     if count >= 10:
-    #         break
-    #     count += 1
-    # quit()
-
-    dataset_manager.cache()
-    if args.cache_only:
-        quit()
 
     model.load_diffusion_model()
 
@@ -504,17 +560,17 @@ if __name__ == '__main__':
         wandb.login(key=wandb_api_key)
         wandb.init(project=wandb_tracker, name=wandb_run_name, config=config, dir=logging_dir)
 
-    # Block swapping
-    if blocks_to_swap := config.get('blocks_to_swap', 0):
-        assert config['pipeline_stages'] == 1, 'Block swapping only works with pipeline_stages=1'
-        assert 'adapter' in config, 'Block swapping only works when training LoRA'
+    # # Block swapping
+    # if blocks_to_swap := config.get('blocks_to_swap', 0):
+    #     assert config['pipeline_stages'] == 1, 'Block swapping only works with pipeline_stages=1'
+    #     assert 'adapter' in config, 'Block swapping only works when training LoRA'
 
-        # Don't automatically move to GPU, we'll do that ourselves.
-        def to(self, *args, **kwargs):
-            pass
+    #     # Don't automatically move to GPU, we'll do that ourselves.
+    #     def to(self, *args, **kwargs):
+    #         pass
 
-        deepspeed.pipe.PipelineModule.to = to
-        model.enable_block_swap(blocks_to_swap)
+    #     deepspeed.pipe.PipelineModule.to = to
+    #     model.enable_block_swap(blocks_to_swap)
 
     layers = model.to_layers()
     additional_pipeline_module_kwargs = {}
@@ -538,20 +594,32 @@ if __name__ == '__main__':
                 'activation_checkpoint_func': checkpoint_func,
             }
         )
+    # from deepspeed.runtime.pipe.topology import ProcessTopology
+    # # 定义设备拓扑
+    # topology = ProcessTopology(axes=['stage', 'pipe', 'data'], dims=[2, 1, 1])
 
     num_stages = config.get('pipeline_stages', 1)
     partition_method = config.get('partition_method', 'parameters')
-    partition_split = config.get('partition_split', [len(layers) / num_stages])
+    # partition_split = config.get('partition_split', [len(layers) / num_stages])
+    partition_split = config.get('partition_split', [8])
+    
     pipeline_model = ManualPipelineModule(
         layers=layers,
         num_stages=num_stages,
-        partition_method=partition_method,
+        # partition_method=custom_partition,
+        # partition_method=partition_method,
+        
+        partition_method='manual',
         manual_partition_split=partition_split,
+        # manual_partition_split=[3,5,7,9,12,38,64],
         loss_fn=model.get_loss_fn(),
+        # topology=topology,
         **additional_pipeline_module_kwargs,
     )
     parameters_to_train = [p for p in pipeline_model.parameters() if p.requires_grad]
+    print(dist.get_rank(), 'num of parameters to train', len(parameters_to_train))
 
+        
     def get_optimizer(model_parameters):
         if len(model_parameters) == 0:
             return DummyOptimizer()
@@ -693,21 +761,21 @@ if __name__ == '__main__':
         model_engine.gradient_accumulation_steps(),
         config.get('image_micro_batch_size_per_gpu', model_engine.train_micro_batch_size_per_gpu()),
     )
-    for eval_data in eval_data_map.values():
-        eval_data.post_init(
-            model_engine.grid.get_data_parallel_rank(),
-            model_engine.grid.get_data_parallel_world_size(),
-            config.get('eval_micro_batch_size_per_gpu', model_engine.train_micro_batch_size_per_gpu()),
-            config['eval_gradient_accumulation_steps'],
-            config.get('image_eval_micro_batch_size_per_gpu', config.get('eval_micro_batch_size_per_gpu', model_engine.train_micro_batch_size_per_gpu())),
-        )
+    
+    eval_data.post_init(
+        model_engine.grid.get_data_parallel_rank(),
+        model_engine.grid.get_data_parallel_world_size(),
+        config.get('eval_micro_batch_size_per_gpu', 1),
+        config['eval_gradient_accumulation_steps'],
+        config.get('image_eval_micro_batch_size_per_gpu', config.get('eval_micro_batch_size_per_gpu', 1)),
+    )
 
     # Might be useful because we set things in fp16 / bf16 without explicitly enabling Deepspeed fp16 mode.
     # Unsure if really needed.
     communication_data_type = config['lora']['dtype'] if 'lora' in config else config['model']['dtype']
     model_engine.communication_data_type = communication_data_type
 
-    train_dataloader = dataset_util.PipelineDataLoader(train_data, model_engine, model_engine.gradient_accumulation_steps(), model)
+    train_dataloader = dataset_util.PipelineDataLoader(train_data, model_engine, model_engine.gradient_accumulation_steps(), model, num_dataloader_workers=24)
 
     step = 1
     # make sure to do this before calling model_engine.set_dataloader(), as that method creates an iterator
@@ -735,25 +803,24 @@ if __name__ == '__main__':
     model_engine.total_steps = steps_per_epoch * config['epochs']
     
     if is_main_process():
+        print("The ttrain_micro_batch_size_per_gpu size is", model_engine.train_micro_batch_size_per_gpu() )
+        print("The gradient_accumulation_steps  is", model_engine.gradient_accumulation_steps() )
+        print("The get_world_size  is", dist.get_world_size())
         print("The total batch size is", model_engine.train_micro_batch_size_per_gpu() * model_engine.gradient_accumulation_steps() * dist.get_world_size())
         print("The total steps are", model_engine.total_steps)
         print("The total epochs are", config['epochs'])
         print("Steps per epoch:", steps_per_epoch)
 
-    eval_dataloaders = {
-        # Set num_dataloader_workers=0 so dataset iteration is completely deterministic.
-        # We want the exact same noise for each image, each time, for a stable validation loss.
-        name: eval_dataset_util.PipelineDataLoader(eval_data, model_engine, config['eval_gradient_accumulation_steps'], model, num_dataloader_workers=0)
-        for name, eval_data in eval_data_map.items()
-    }
+    eval_dataloaders =  eval_dataset_util.PipelineDataLoader(eval_data, model_engine, config['eval_gradient_accumulation_steps'], model, num_dataloader_workers=0)
+        
 
     epoch = train_dataloader.epoch
     tb_writer = SummaryWriter(log_dir=run_dir) if is_main_process() else None
     saver = utils.saver.Saver(args, config, is_adapter, run_dir, model, train_dataloader, model_engine, pipeline_model)
 
     disable_block_swap_for_eval = config.get('disable_block_swap_for_eval', False)
-    if config['eval_before_first_step'] and not resume_from_checkpoint:
-        evaluate(model, model_engine, eval_dataloaders, tb_writer, 0, config['eval_gradient_accumulation_steps'], disable_block_swap_for_eval)
+    # if config['eval_before_first_step'] and not resume_from_checkpoint:
+    #     evaluate(model, model_engine, eval_dataloaders, tb_writer, 0, config['eval_gradient_accumulation_steps'], disable_block_swap_for_eval)
 
     # TODO: this is state we need to save and resume when resuming from checkpoint. It only affects logging.
     epoch_loss = 0
